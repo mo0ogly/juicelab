@@ -370,7 +370,8 @@ def test_parcours_parser_reads_only_selected_keys():
 def test_real_overlay_catalogue_is_found():
     from parcours import parcours_keys
     keys = parcours_keys()
-    assert len(keys) == 13 and "scoreBoardChallenge" in keys
+    # 13 course challenges + 4 added on 2026-12-16 (teacher decision).
+    assert len(keys) == 17 and "scoreBoardChallenge" in keys and "registerAdminChallenge" in keys
 
 
 def test_missing_catalogue_raises(tmp_path, monkeypatch):

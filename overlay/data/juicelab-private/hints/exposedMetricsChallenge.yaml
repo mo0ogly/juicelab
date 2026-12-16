@@ -37,12 +37,12 @@ hints:
   N3:
     cost_pct: 20
     text_fr: |
-      Source serveur (server.ts:727) :
+      Source serveur (server.ts:725) :
       `app.get('/metrics', metrics.serve
       Metrics())`. Donc GET /metrics expose
       les metrics. Pas d'auth requise.
     text_en: |
-      Server source (server.ts:727):
+      Server source (server.ts:725):
       `app.get('/metrics', metrics.serve
       Metrics())`. So GET /metrics exposes
       metrics. No auth required.
@@ -75,8 +75,11 @@ hints:
          3000/metrics`.
       2. Le serveur retourne les Prometheus
          metrics + solveIf trigger ->
-         challenge solve auto.
-      Source : server.ts:727 + metrics.ts:68
+         challenge solve auto, sauf si le
+         User-Agent est celui d'un collecteur
+         (Prometheus, Alloy, promscrape :
+         challenges.metricsIgnoredUserAgents).
+      Source : server.ts:725 + metrics.ts:86
       + Prometheus docs.
       Defense : (a) auth required (basic
       auth ou client cert), (b) network
@@ -90,8 +93,11 @@ hints:
          3000/metrics`.
       2. Server returns Prometheus metrics
          + solveIf triggers -> challenge
-         auto solves.
-      Source: server.ts:727 + metrics.ts:68
+         auto solves, unless the User-Agent
+         is a scraper's (Prometheus, Alloy,
+         promscrape:
+         challenges.metricsIgnoredUserAgents).
+      Source: server.ts:725 + metrics.ts:86
       + Prometheus docs.
       Defense: (a) auth required (basic
       auth or client cert), (b) network

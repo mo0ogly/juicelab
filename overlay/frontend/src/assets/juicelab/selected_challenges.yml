@@ -1,6 +1,6 @@
-# Active twelve-hour course. Historical extension catalogue: docs/reference/selected-challenges-legacy-20260511.yml
-last_updated: '2026-11-14'
-total_challenges: 13
+# Active course (13 challenges + 4 added 2026-12-16, see docs/PEDAGOGY-FR.md). Historical extension catalogue: docs/reference/selected-challenges-legacy-20260511.yml
+last_updated: '2026-12-16'
+total_challenges: 17
 juice_shop_version: 20.4.0-SNAPSHOT
 selected_challenges:
   scoreBoardChallenge:
@@ -33,6 +33,18 @@ selected_challenges:
     position: 5
     difficulty: 2
     category: Sensitive Data Exposure
+  exposedMetricsChallenge:
+    name_official: Exposed Metrics
+    demi_journee: 1
+    position: 6
+    difficulty: 1
+    category: Observability Failures
+  redirectCryptoCurrencyChallenge:
+    name_official: Outdated Allowlist
+    demi_journee: 1
+    position: 7
+    difficulty: 1
+    category: Unvalidated Redirects
   loginAdminChallenge:
     name_official: Login Admin
     demi_journee: 2
@@ -57,6 +69,12 @@ selected_challenges:
     position: 4
     difficulty: 2
     category: Broken Access Control
+  weakPasswordChallenge:
+    name_official: Password Strength
+    demi_journee: 2
+    position: 5
+    difficulty: 2
+    category: Broken Authentication
   localXssChallenge:
     name_official: DOM XSS
     demi_journee: 3
@@ -81,3 +99,9 @@ selected_challenges:
     position: 4
     difficulty: 3
     category: Broken Access Control
+  registerAdminChallenge:
+    name_official: Admin Registration
+    demi_journee: 3
+    position: 5
+    difficulty: 3
+    category: Improper Input Validation

@@ -37,8 +37,9 @@ essai seulement). Le QCM fournit un score automatique ;
 il ne suffit pas à démontrer la capacité d’analyse ou de création. Le professeur
 évalue le raisonnement avec la [grille dédiée](TEACHER-GUIDE-FR.md).
 
-Pour les six défis du parcours dotés d’un correctif natif (Score Board,
-Directory Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload), le
+Pour les dix défis du parcours dotés d’un correctif natif (Score Board,
+Directory Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload, Exposed
+Metrics, Outdated Allowlist, Password Strength, Admin Registration), le
 journal ajoute une consigne « Défense dans le code ». Elle renvoie à la page native
 `#/coding-challenge/<clé>` de Juice Shop 20.4.0 (Find It puis Fix It) et oriente la
 comparaison des correctifs d’après leurs explications officielles. La consigne vient
@@ -56,7 +57,12 @@ le dashboard. Un enregistrement local ne prouve pas cette réception.
 
 Base de livraison : 20.4.0-SNAPSHOT, commit décrit dans [DOCKER.md](DOCKER.md).
 Le [catalogue public](../overlay/frontend/src/assets/juicelab/selected_challenges.yml)
-contient les treize défis ci-dessous, comme les badges. Le catalogue étendu
+contient les dix-sept défis ci-dessous, comme les badges : les treize d’origine et
+quatre ajoutés le 2026-12-16 par décision de l’enseignant, répartis dans les groupes
+thématiques et comptés dans le diplôme (Exposed Metrics, Outdated Allowlist,
+Password Strength, Admin Registration). Les quatre ont un correctif natif ; leurs
+solutions N5 ont été rejouées sur un conteneur 20.4.0. Le kit pilote (Word,
+PowerPoint) décrit encore treize défis. Le catalogue étendu
 historique est [conservé séparément](reference/selected-challenges-legacy-20260511.yml) ;
 il n’est pas une liste validée pour cette version.
 
@@ -67,14 +73,18 @@ il n’est pas une liste validée pour cette version.
 | 1 | 3 | Confidential Document | `directoryListingChallenge` |
 | 1 | 4 | Exposed credentials | `exposedCredentialsChallenge` |
 | 1 | 5 | Password Hash Leak | `passwordHashLeakChallenge` |
+| 1 | 6 | Exposed Metrics | `exposedMetricsChallenge` |
+| 1 | 7 | Outdated Allowlist | `redirectCryptoCurrencyChallenge` |
 | 2 | 1 | Login Admin | `loginAdminChallenge` |
 | 2 | 2 | Admin Section | `adminSectionChallenge` |
 | 2 | 3 | View Basket | `basketAccessChallenge` |
 | 2 | 4 | Five-Star Feedback | `feedbackChallenge` |
+| 2 | 5 | Password Strength | `weakPasswordChallenge` |
 | 3 | 1 | DOM XSS | `localXssChallenge` |
 | 3 | 2 | Reflected XSS | `reflectedXssChallenge` |
 | 3 | 3 | Bonus Payload | `xssBonusChallenge` |
 | 3 | 4 | Forged Feedback | `forgedFeedbackChallenge` |
+| 3 | 5 | Admin Registration | `registerAdminChallenge` |
 
 ## Barème expliqué
 

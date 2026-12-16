@@ -16,20 +16,24 @@ export const DJ1_KEYS = [
   'directoryListingChallenge',
   'exposedCredentialsChallenge',
   'passwordHashLeakChallenge',
+  'exposedMetricsChallenge',
+  'redirectCryptoCurrencyChallenge',
 ]
 const DJ2_KEYS = [
   'loginAdminChallenge',
   'adminSectionChallenge',
   'basketAccessChallenge',
   'feedbackChallenge',
+  'weakPasswordChallenge',
 ]
 const DJ3_KEYS = [
   'localXssChallenge',
   'reflectedXssChallenge',
   'xssBonusChallenge',
   'forgedFeedbackChallenge',
+  'registerAdminChallenge',
 ]
-/** Canonical thirteen-challenge TD for the pinned 20.4 snapshot. */
+/** Canonical seventeen-challenge TD for the pinned 20.4 snapshot (13 + 4 added 2026-12-16). */
 export const ALL_KEYS = [...DJ1_KEYS, ...DJ2_KEYS, ...DJ3_KEYS]
 
 export const BADGES: Badge[] = [

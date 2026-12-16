@@ -37,8 +37,9 @@ only). A multiple-choice quiz gives an automatic score, but does
 not establish analysis or creation skills. Teachers assess reasoning with the
 [separate rubric](TEACHER-GUIDE.md).
 
-For the six course challenges that ship a native fix (Score Board, Directory
-Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload), the journal adds a
+For the ten course challenges that ship a native fix (Score Board, Directory
+Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload, Exposed Metrics,
+Outdated Allowlist, Password Strength, Admin Registration), the journal adds a
 "Defense in code" prompt. It links to the native Juice Shop 20.4.0 page
 `#/coding-challenge/<key>` (Find It, then Fix It) and steers the comparison of fixes
 from their official explanations. The prompt comes from the optional `defense_fr` /
@@ -54,7 +55,11 @@ by the dashboard. A local save does not prove receipt.
 
 Delivery base: 20.4.0-SNAPSHOT, commit documented in [DOCKER.md](DOCKER.md).
 The [public catalogue](../overlay/frontend/src/assets/juicelab/selected_challenges.yml)
-and badge course contain these thirteen challenges. The extended historical
+and badge course contain these seventeen challenges: the original thirteen and
+four added on 2026-12-16 by teacher decision, placed in the thematic groups and
+counted in the diploma (Exposed Metrics, Outdated Allowlist, Password Strength,
+Admin Registration). All four ship a native fix; their N5 solutions were replayed
+on a 20.4.0 container. The pilot kit (Word, PowerPoint) still describes thirteen. The extended historical
 catalogue is [retained separately](reference/selected-challenges-legacy-20260511.yml)
 and is not a validated list for this version.
 
@@ -65,14 +70,18 @@ and is not a validated list for this version.
 | 1 | 3 | Confidential Document | `directoryListingChallenge` |
 | 1 | 4 | Exposed credentials | `exposedCredentialsChallenge` |
 | 1 | 5 | Password Hash Leak | `passwordHashLeakChallenge` |
+| 1 | 6 | Exposed Metrics | `exposedMetricsChallenge` |
+| 1 | 7 | Outdated Allowlist | `redirectCryptoCurrencyChallenge` |
 | 2 | 1 | Login Admin | `loginAdminChallenge` |
 | 2 | 2 | Admin Section | `adminSectionChallenge` |
 | 2 | 3 | View Basket | `basketAccessChallenge` |
 | 2 | 4 | Five-Star Feedback | `feedbackChallenge` |
+| 2 | 5 | Password Strength | `weakPasswordChallenge` |
 | 3 | 1 | DOM XSS | `localXssChallenge` |
 | 3 | 2 | Reflected XSS | `reflectedXssChallenge` |
 | 3 | 3 | Bonus Payload | `xssBonusChallenge` |
 | 3 | 4 | Forged Feedback | `forgedFeedbackChallenge` |
+| 3 | 5 | Admin Registration | `registerAdminChallenge` |
 
 ## Scoring explained
 

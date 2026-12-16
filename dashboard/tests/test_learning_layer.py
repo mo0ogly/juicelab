@@ -24,11 +24,11 @@ def test_active_course_and_guidance():
     index = yaml.safe_load((ASSETS / 'selected_challenges.yml').read_text())
     selected = index['selected_challenges']
     badge = (ROOT / 'overlay/frontend/src/app/juicelab-overlay/services/juicelab-badge-engine.service.ts').read_text()
-    arrays = badge.split('/** Canonical thirteen-challenge TD')[0]
+    arrays = badge.split('/** Canonical seventeen-challenge TD')[0]
     keys = re.findall(r"'([A-Za-z]+Challenge)'", arrays)
     assert list(selected) == keys
-    assert len(selected) == index['total_challenges'] == 13
-    assert [sum(c['demi_journee'] == day for c in selected.values()) for day in (1, 2, 3)] == [5, 4, 4]
+    assert len(selected) == index['total_challenges'] == 17
+    assert [sum(c['demi_journee'] == day for c in selected.values()) for day in (1, 2, 3)] == [7, 5, 5]
     assert 'bullyChatbotChallenge' not in selected
     for key in selected:
         briefing = yaml.safe_load((ASSETS / 'briefing' / f'{key}.yaml').read_text())
