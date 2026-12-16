@@ -59,7 +59,8 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
     `test/cypress/e2e/deluxe.spec.ts` ; mention 19.2.1 conservée.
   - `killChatbotChallenge`, `bullyChatbotChallenge` : absents du catalogue et
     du code 20.4.0 (chatbot remplacé). Packs valables pour 19.2.1 seulement ;
-    retrait ou conservation à décider avec la version cible upstream.
+    conservés (décision du 2026-12-16), avec un en-tête « Juice Shop 19.2.1
+    only » dans chaque fichier de pack.
   - `lfrChallenge` : la 20.4.0 ajoute `isChallengeEnabled` ; désactivé sous
     Docker en `safetyMode: auto`, actif avec `config/juicelab.yml`
     (`safetyMode: disabled`).

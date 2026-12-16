@@ -1,3 +1,6 @@
+# Juice Shop 19.2.1 only. This challenge is absent from 20.4.0-SNAPSHOT
+# (data/static/challenges.yml and code, checked 2026-12-16); the pack is
+# kept for 19.2.1 users. See docs/HINTS-REVIEW-20261116.md.
 challenge_key: "bullyChatbotChallenge"
 schema_version: "juicelab.quiz.v1"
 
