@@ -9,6 +9,7 @@
 #   ./juice.sh logs    [shop|dash]
 #   ./juice.sh health
 #   ./juice.sh build
+#   ./juice.sh image-sw2 --check  (docker/SWARM2.md)
 #   ./juice.sh help
 #
 # Ports : Juice Shop = 3000, Dashboard Flask = 5050
@@ -95,6 +96,12 @@ ensure_secrets() {
     warn "invalides). Verifie avec : grep DASHBOARD_PROOF_SECRET docker/.env"
   fi
 }
+
+# Image construction is independent of the installed runtime and its logs.
+if [[ "${1:-}" == image-sw2 ]]; then
+  shift
+  exec /usr/bin/python3 -IB "$ROOT/scripts/juicelab_swarm2.py" "$@"
+fi
 
 mkdir -p "$RUN_DIR" "$LOG_DIR"
 

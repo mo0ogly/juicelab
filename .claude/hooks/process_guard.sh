@@ -10,6 +10,18 @@
 
 INPUT=$(cat)
 
+# Storage policy on the operator's Linux checkout. Do not start a build here.
+# Read the original JSON through a pipe, with no here-file for the storage guard.
+if [[ "$OSTYPE" == linux* && "${CLAUDE_PROJECT_DIR:-$PWD}" == "$HOME/workspace/juice" ]]; then
+    case "$INPUT" in
+        *docker*|*buildctl*|*nerdctl*)
+            if ! printf '%s' "$INPUT" | /usr/bin/python3 -IB "$HOME/workspace/juice/scripts/juicelab_swarm2.py" --guard; then
+                exit 2
+            fi
+            ;;
+    esac
+fi
+
 # Extract the bash command from the JSON payload
 CMD=""
 if command -v python3 &>/dev/null; then
