@@ -1,6 +1,6 @@
 # Accompagner et évaluer le parcours JuiceLab
 
-Ce guide accompagne le [sujet élève](ASSESSMENT-FR.md) et les journaux des treize
+Ce guide accompagne le [sujet élève](ASSESSMENT-FR.md) et les journaux des dix-sept
 défis. Il sert à lire le raisonnement, préparer une reprise collective et mesurer
 une évolution. Il n’établit aucun gain pédagogique déjà observé.
 

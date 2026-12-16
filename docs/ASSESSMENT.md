@@ -1,6 +1,6 @@
 # Assessing reasoning before and after JuiceLab
 
-This exercise complements the thirteen-challenge course. Complete it on paper or
+This exercise complements the seventeen-challenge course. Complete it on paper or
 in local notes, without a paid account, AI service or interaction with an app.
 Use the same pseudonym for both attempts. The manual eight-point mark is separate
 from automatic lab scores.

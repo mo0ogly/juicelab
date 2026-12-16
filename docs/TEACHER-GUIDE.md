@@ -1,7 +1,7 @@
 # Supporting and assessing the JuiceLab course
 
 Use this guide with the [student assessment](ASSESSMENT.md) and journals for the
-thirteen challenges. It supports reasoning review, class debriefing and measuring
+seventeen challenges. It supports reasoning review, class debriefing and measuring
 change. It does not establish an observed learning gain.
 
 ## Shared eight-point rubric

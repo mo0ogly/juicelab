@@ -1,6 +1,6 @@
 # Évaluer son raisonnement avant et après JuiceLab
 
-Cet exercice complète le parcours de treize défis. Il se réalise sur papier ou
+Cet exercice complète le parcours de dix-sept défis. Il se réalise sur papier ou
 dans des notes locales, sans compte payant, IA ou manipulation d’une application.
 Conserve le même pseudonyme entre les deux passages. La note manuelle sur huit
 points reste distincte des scores automatiques du laboratoire.
