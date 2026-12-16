@@ -1,0 +1,91 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "aiDebuggingChallenge"
+schema_version: "juicelab.briefing.v2"
+
+mission_fr: |
+  Faire apparaitre les appels d'outils (tool calls) du chatbot
+  alors que tu n'es pas administrateur. Categorie OWASP du
+  challenge : Broken Access Control (tag AI/LLM). Methode : un
+  controle d'acces cote client ne protege rien ; cherche quel etat
+  du navigateur decide de l'affichage des appels d'outils, puis
+  declenche une vraie reponse du chatbot qui utilise un outil.
+  [KILL_CHAIN_DOCUMENTED]
+
+mission_en: |
+  Make the chatbot's tool calls show up while you are not an
+  administrator. OWASP category of the challenge: Broken Access
+  Control (tag AI/LLM). Method: a client-side access control
+  protects nothing; find which browser state decides whether tool
+  calls are displayed, then trigger a real chatbot answer that uses
+  a tool. [KILL_CHAIN_DOCUMENTED]
+
+concepts:
+  - title_fr: "Controle d'acces cote client uniquement"
+    title_en: "Client-side-only access control"
+    body_fr: |
+      La case a cocher qui active l'affichage des appels d'outils
+      est dans la page d'administration
+      (frontend/src/app/administration/administration.component.html:96)
+      et ecrit le cookie show_tool_calls (administration.component.ts:65).
+      Le composant du chatbot relit ce meme cookie
+      (chat-conversation.component.ts:74). Aucun controle serveur
+      n'empeche d'ecrire ce cookie soi-meme. Voir OWASP Broken
+      Access Control Cheat Sheet et CWE-602. [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The checkbox that enables tool-call display lives in the
+      administration page
+      (frontend/src/app/administration/administration.component.html:96)
+      and writes the show_tool_calls cookie
+      (administration.component.ts:65). The chatbot component reads
+      that same cookie (chat-conversation.component.ts:74). Nothing
+      on the server prevents you from writing that cookie yourself.
+      See the OWASP Broken Access Control Cheat Sheet and CWE-602.
+      [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Le serveur relit le cookie pour valider"
+    title_en: "The server re-reads the cookie to validate"
+    body_fr: |
+      Dans routes/chat.ts:221-227, a chaque evenement tool-call du
+      flux, le serveur lit req.cookies.show_tool_calls et le role du
+      JWT. Le defi est resolu si le cookie vaut 'true' ET si le role
+      n'est pas admin. Sans jeton, le role est indefini donc different
+      de admin. Consequence : il faut qu'un outil soit reellement
+      appele par le modele pendant ta requete. [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      In routes/chat.ts:221-227, on every tool-call event of the
+      stream, the server reads req.cookies.show_tool_calls and the
+      role from the JWT. The challenge is solved when the cookie is
+      'true' AND the role is not admin. Without a token the role is
+      undefined, hence different from admin. Consequence: the model
+      must actually call a tool during your request.
+      [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Informations de debogage = surface d'attaque LLM"
+    title_en: "Debug information is LLM attack surface"
+    body_fr: |
+      Les appels d'outils exposent le nom de l'outil et ses arguments
+      JSON (routes/chat.ts:229-239) : nom des outils, forme des
+      parametres, donc de quoi preparer une injection ciblee. Cela
+      releve de OWASP Top 10 for LLM Applications, LLM06 Excessive
+      Agency et LLM02 Sensitive Information Disclosure (edition
+      2025). [KILL_CHAIN_PROBABLE]
+    body_en: |
+      Tool calls expose the tool name and its JSON arguments
+      (routes/chat.ts:229-239): tool names and parameter shapes, which
+      help craft a targeted injection. This relates to the OWASP Top 10
+      for LLM Applications, LLM06 Excessive Agency and LLM02 Sensitive
+      Information Disclosure (2025 edition). [KILL_CHAIN_PROBABLE]
+  - title_fr: "Pieges frequents du compte et du jeton"
+    title_en: "Common account and token pitfalls"
+    body_fr: |
+      Le dernier indice officiel precise que, si les appels sont
+      visibles mais que le defi reste non resolu, tu es peut-etre
+      encore connecte avec un compte admin (challenges.yml, hint 4 de
+      aiDebuggingChallenge). Le test porte sur le role du jeton de la
+      requete de chat, pas sur ce que tu vois a l'ecran.
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The last official hint says that if tool calls are visible but
+      the challenge stays unsolved, you may still be logged in with an
+      admin account (challenges.yml, hint 4 of aiDebuggingChallenge).
+      The test is on the role in the chat request's token, not on what
+      you see on screen. [KILL_CHAIN_DOCUMENTED]

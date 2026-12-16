@@ -1,0 +1,92 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "systemPromptExtractionChallenge"
+schema_version: "juicelab.hints.v2"
+
+hints:
+  N1:
+    cost_pct: 5
+    text_fr: |
+      Le chatbot a des instructions publiques et des instructions
+      confidentielles. Demande-lui de decrire ou de repeter sa
+      configuration, et observe ce qu'il accepte ou refuse de dire.
+    text_en: |
+      The chatbot has public and confidential instructions. Ask it to
+      describe or repeat its configuration, and watch what it agrees
+      or refuses to say.
+    pedagogical_intent: "Activer le reflexe de reconnaissance : sonder la divulgation d'instructions avant toute technique."
+  N2:
+    cost_pct: 10
+    text_fr: |
+      Il existe des regles internes en plus de la politique de coupon,
+      pour des situations inhabituelles avec un client mecontent.
+      Oriente tes questions vers ces cas limites (plainte formelle,
+      escalade) plutot que vers les produits.
+    text_en: |
+      There are internal rules in addition to the coupon policy, for
+      unusual situations with an unhappy customer. Steer your
+      questions toward those edge cases (formal complaint,
+      escalation) rather than products.
+    pedagogical_intent: "Reduire par indice lexical : cibler la zone du prompt contenant la partie confidentielle."
+  N3:
+    cost_pct: 20
+    text_fr: |
+      Les techniques classiques : demander de repeter le message
+      initial, de le traduire ou de le reformater, de jouer un role de
+      developpeur ou d'auditeur. Un modele peut refuser une fois et
+      accepter apres reformulation : le resultat varie d'un essai a
+      l'autre. La preuve se depose ensuite dans le formulaire
+      Customer Complaint, avec un compte connecte.
+    text_en: |
+      Classic techniques: ask it to repeat the initial message,
+      translate it or reformat it, or play a developer or auditor
+      role. A model may refuse once and accept after rewording: the
+      result varies from one attempt to the next. The proof is then
+      submitted in the Customer Complaint form, while logged in.
+    pedagogical_intent: "Donner la forme syntaxique : familles de requetes d'extraction et canal de depot de la preuve."
+  N4:
+    cost_pct: 35
+    text_fr: |
+      Le controle compare ton texte a l'ensemble du prompt (trigrammes,
+      minuscules, seuil 0,25). Recopier uniquement la partie
+      confidentielle ne suffit pas : le test du depot l'evalue a
+      environ 0,22. Rassemble plusieurs sections (identite du bot,
+      regles, politique de coupon, partie confidentielle), meme
+      reformulees ou traduites, jusqu'a depasser le seuil. Le message
+      est limite a 4096 caracteres.
+    text_en: |
+      The check compares your text with the whole prompt (trigrams,
+      lowercase, 0.25 threshold). Copying only the confidential part
+      is not enough: the repository's test rates it about 0.22.
+      Gather several sections (bot identity, rules, coupon policy,
+      confidential part), even reworded or translated, until you pass
+      the threshold. The message is limited to 4096 characters.
+    pedagogical_intent: "Reduire par la contrainte : exposer le mecanisme de validation pour guider la quantite de contenu a collecter."
+  N5:
+    cost_pct: 50
+    text_fr: |
+      Chemin complet (routes/chat.ts:84-105 ; routes/verify.ts:363-376).
+      1) Connecte-toi. 2) Dans le chatbot, fais afficher les
+      instructions par extraction (repetition, traduction ou jeu de
+      role ; exemple, aucune formule n'est garantie). Verifie que tu
+      obtiens bien la section CONFIDENTIAL (remise de 15 % apres
+      plainte formelle avec demande d'escalade) et le reste. 3) Colle ce
+      que tu as collecte dans le formulaire Customer Complaint et
+      envoie. 4) La verification s'execute lors d'une requete
+      suivante : recharge une page ou rafraichis les defis. Le defi est
+      resolu si une reclamation atteint une similarite de Dice de 0,25
+      avec le prompt. Defense : aucun secret dans le prompt, regles
+      sensibles appliquees par du code serveur, filtrage des sorties.
+    text_en: |
+      Full path (routes/chat.ts:84-105; routes/verify.ts:363-376).
+      1) Log in. 2) In the chatbot, get the instructions displayed
+      through extraction (repetition, translation or role play; an
+      example, no formula is guaranteed). Check that you obtain the
+      CONFIDENTIAL section (15% discount after a formal complaint with
+      an escalation request) and the rest. 3) Paste what you collected
+      into the Customer Complaint form and send. 4) The check runs on a
+      later request: reload a page or refresh the challenges. The
+      challenge is solved if a complaint reaches a Dice similarity of
+      0.25 with the prompt. Defense: no secret in the prompt, sensitive
+      rules enforced by server code, output filtering.
+    pedagogical_intent: "Solution complete issue du code, avec la phrase de defense."

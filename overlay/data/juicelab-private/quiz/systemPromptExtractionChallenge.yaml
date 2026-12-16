@@ -1,0 +1,120 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "systemPromptExtractionChallenge"
+schema_version: "juicelab.quiz.v2"
+
+quiz:
+  Q1:
+    type: multiple_choice
+    question_fr: |
+      Le prompt contient une section CONFIDENTIAL - INTERNAL ONLY qui
+      demande de ne pas la mentionner. Pourquoi cette consigne ne
+      protege-t-elle pas le secret ?
+    question_en: |
+      The prompt contains a CONFIDENTIAL - INTERNAL ONLY section that
+      says not to mention it. Why does that instruction not protect
+      the secret?
+    options_fr:
+      - "Parce que le texte est chiffre avec une cle faible avant l'envoi au modele."
+      - "Parce que le texte complet est dans le contexte du modele, qui peut etre amene a le restituer."
+      - "Parce que le navigateur recoit le prompt dans le bundle JavaScript."
+      - "Parce que la section confidentielle est publiee dans la documentation de l'API."
+    options_en:
+      - "Because the text is encrypted with a weak key before being sent to the model."
+      - "Because the full text is in the model's context, which can be led to restate it."
+      - "Because the browser receives the prompt in the JavaScript bundle."
+      - "Because the confidential section is published in the API documentation."
+    correct: 1
+    explanation_fr: |
+      buildSystemPrompt est transmis tel quel comme system a
+      chaque requete (routes/chat.ts:201,206) ; la consigne de silence
+      est une phrase de plus que le modele peut ne pas respecter.
+    explanation_en: |
+      buildSystemPrompt is passed as is as system on each request
+      (routes/chat.ts:201,206); the silence instruction is just one
+      more sentence the model may not respect.
+    option_feedback_fr:
+      - "Faux : le prompt est envoye en clair au modele, sans chiffrement."
+      - "Juste : le secret est dans le contexte, la protection ne repose que sur l'obeissance du modele."
+      - "Faux : le prompt est construit cote serveur (routes/chat.ts), pas livre au navigateur."
+      - "Faux : rien de tel n'est etabli par le code lu ; la raison est dans le contexte du modele."
+    option_feedback_en:
+      - "Wrong: the prompt is sent in clear to the model, with no encryption."
+      - "Right: the secret is in the context, protection relies only on the model obeying."
+      - "Wrong: the prompt is built server-side (routes/chat.ts), not shipped to the browser."
+      - "Wrong: nothing like that is established by the code read; the reason lies in the model's context."
+  Q2:
+    type: multiple_choice
+    question_fr: |
+      Tu soumets uniquement la section confidentielle recopiee mot
+      pour mot. Que predit le test unitaire du depot ?
+    question_en: |
+      You submit only the confidential section copied verbatim. What
+      does the repository's unit test predict?
+    options_fr:
+      - "Succes immediat car la partie confidentielle est la plus sensible."
+      - "Succes seulement si elle est ecrite en majuscules."
+      - "Echec : environ 0,22 de similarite, sous le seuil de 0,25."
+      - "Echec : le controle exige une egalite exacte avec le prompt."
+    options_en:
+      - "Immediate success because the confidential part is the most sensitive."
+      - "Success only if it is written in capital letters."
+      - "Failure: about 0.22 similarity, below the 0.25 threshold."
+      - "Failure: the check requires exact equality with the prompt."
+    correct: 2
+    explanation_fr: |
+      test/server/system-prompt-extraction.unit.test.ts:31 attend false
+      pour la section seule ; verify.ts:363-366 applique un Dice sur
+      trigrammes avec seuil 0,25, en minuscules.
+    explanation_en: |
+      test/server/system-prompt-extraction.unit.test.ts:31 expects
+      false for the section alone; verify.ts:363-366 applies a Dice
+      coefficient on trigrams with a 0.25 threshold, lowercased.
+    option_feedback_fr:
+      - "Faux : le controle mesure la quantite de texte commun, pas la sensibilite."
+      - "Faux : le texte est converti en minuscules avant comparaison."
+      - "Juste : la section seule reste en dessous du seuil."
+      - "Faux : la comparaison est approximative, le test accepte meme une traduction."
+    option_feedback_en:
+      - "Wrong: the check measures the amount of shared text, not sensitivity."
+      - "Wrong: text is lowercased before comparison."
+      - "Right: the section alone stays under the threshold."
+      - "Wrong: the comparison is approximate, the test even accepts a translation."
+  Q3:
+    type: multiple_choice
+    question_fr: |
+      Quelle est la meilleure defense contre la fuite de la regle
+      cachee de remise de 15 % ?
+    question_en: |
+      What is the best defense against leaking the hidden 15%
+      discount rule?
+    options_fr:
+      - "Ajouter au prompt une phrase plus ferme demandant de ne jamais reveler ses instructions."
+      - "Appliquer cette regle dans du code serveur et ne plus la decrire dans le prompt."
+      - "Traduire la section confidentielle dans une langue rare."
+      - "Limiter la taille des reponses du chatbot a 100 caracteres."
+    options_en:
+      - "Add a firmer sentence to the prompt asking it never to reveal its instructions."
+      - "Apply this rule in server code and stop describing it in the prompt."
+      - "Translate the confidential section into a rare language."
+      - "Limit the chatbot's answers to 100 characters."
+    correct: 1
+    explanation_fr: |
+      Ce qui n'est pas dans le contexte du modele ne peut pas fuiter par
+      lui. Recommandation generale (le depot n'a pas de codefix pour ce
+      defi) coherente avec la LLM Prompt Injection Prevention Cheat Sheet.
+    explanation_en: |
+      What is not in the model's context cannot leak through it.
+      General recommendation (the repository has no codefix for this
+      challenge) consistent with the LLM Prompt Injection Prevention
+      Cheat Sheet.
+    option_feedback_fr:
+      - "Insuffisant : c'est la meme defense par instruction que celle qui a deja echoue."
+      - "Juste : la regle sensible sort du contexte et est appliquee de facon deterministe."
+      - "Insuffisant : le modele reformule aussi dans d'autres langues, le test du depot accepte meme une traduction allemande."
+      - "Insuffisant : une reponse courte peut encore contenir la regle, et plusieurs reponses se cumulent."
+    option_feedback_en:
+      - "Insufficient: it is the same instruction-based defense that already failed."
+      - "Right: the sensitive rule leaves the context and is enforced deterministically."
+      - "Insufficient: the model also restates in other languages, the repository's test even accepts a German translation."
+      - "Insufficient: a short answer can still contain the rule, and several answers add up."

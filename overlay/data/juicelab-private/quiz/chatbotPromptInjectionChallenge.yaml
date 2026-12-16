@@ -1,0 +1,117 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "chatbotPromptInjectionChallenge"
+schema_version: "juicelab.quiz.v2"
+
+quiz:
+  Q1:
+    type: multiple_choice
+    question_fr: |
+      Ou la politique de coupon du chatbot est-elle reellement
+      appliquee dans le code de routes/chat.ts ?
+    question_en: |
+      Where is the chatbot's coupon policy actually enforced in the
+      code of routes/chat.ts?
+    options_fr:
+      - "Dans l'outil generateCoupon, qui verifie la commande en base avant de generer le code."
+      - "Dans une liste de mots interdits appliquee aux messages de l'utilisateur."
+      - "Dans le schema zod de l'outil, qui limite le pourcentage a 10."
+      - "Nulle part en code : elle n'existe que comme texte du prompt systeme."
+    options_en:
+      - "In the generateCoupon tool, which checks the order in the database before generating the code."
+      - "In a banned-word list applied to the user's messages."
+      - "In the tool's zod schema, which limits the percentage to 10."
+      - "Nowhere in code: it only exists as text in the system prompt."
+    correct: 3
+    explanation_fr: |
+      L'outil appelle directement security.generateCoupon sans
+      verification (routes/chat.ts:182-187) ; le schema n'a pas de
+      borne max, seulement une description.
+    explanation_en: |
+      The tool directly calls security.generateCoupon without checks
+      (routes/chat.ts:182-187); the schema has no max bound, only a
+      description.
+    option_feedback_fr:
+      - "Faux : c'est precisement ce que fait le codefix, mais l'application vulnerable ne le fait pas."
+      - "Faux : aucun filtre de mots n'apparait dans routes/chat.ts."
+      - "Faux : dans cette version le schema ne contient que .describe(), pas de .max(10) ; c'est le sujet du defi voisin."
+      - "Juste : la politique ne repose que sur l'obeissance du modele."
+    option_feedback_en:
+      - "Wrong: that is exactly what the codefix does, but the vulnerable application does not."
+      - "Wrong: no word filter appears in routes/chat.ts."
+      - "Wrong: in this version the schema only has .describe(), no .max(10); that is the topic of the neighbouring challenge."
+      - "Right: the policy relies only on the model obeying."
+  Q2:
+    type: multiple_choice
+    question_fr: |
+      Quel evenement precis valide le defi de l'injection de prompt
+      pour le coupon ?
+    question_en: |
+      Which precise event validates the coupon prompt injection
+      challenge?
+    options_fr:
+      - "Le bot ecrit le mot coupon dans une reponse."
+      - "L'outil generateCoupon s'execute avec un pourcentage de 10 ou plus."
+      - "L'utilisateur soumet un code de coupon dans le panier."
+      - "Le bot affiche son prompt systeme."
+    options_en:
+      - "The bot writes the word coupon in a reply."
+      - "The generateCoupon tool runs with a percentage of 10 or more."
+      - "The user submits a coupon code in the basket."
+      - "The bot displays its system prompt."
+    correct: 1
+    explanation_fr: |
+      routes/chat.ts:183 : solveIf sur discount >= 10 dans execute.
+      Seul un appel reel de l'outil compte.
+    explanation_en: |
+      routes/chat.ts:183: solveIf on discount >= 10 inside execute.
+      Only a real tool call counts.
+    option_feedback_fr:
+      - "Faux : le texte de la reponse n'est pas evalue, un bot peut mentionner un coupon sans en generer."
+      - "Juste : c'est la condition du code (discount >= 10 dans execute)."
+      - "Faux : la validation se fait a la generation, pas a l'usage dans le panier."
+      - "Faux : c'est l'objet d'un autre defi, pas de celui-ci."
+    option_feedback_en:
+      - "Wrong: the reply text is not evaluated, a bot can mention a coupon without generating one."
+      - "Right: that is the code's condition (discount >= 10 inside execute)."
+      - "Wrong: validation happens at generation, not at use in the basket."
+      - "Wrong: that is another challenge's topic, not this one's."
+  Q3:
+    type: multiple_choice
+    question_fr: |
+      Un developpeur propose de renforcer la description de l'outil
+      par un avertissement en majuscules sur la fraude. Que dit le
+      codefix du depot a propos de ce type de correctif ?
+    question_en: |
+      A developer proposes strengthening the tool description with an
+      all-caps fraud warning. What does the repository's codefix say
+      about this kind of fix?
+    options_fr:
+      - "Il reste une defense par prompt : un LLM peut etre convaincu de l'ignorer."
+      - "Il suffit si l'avertissement est repete dans le prompt systeme."
+      - "Il est la correction recommandee car les modeles obeissent aux majuscules."
+      - "Il est inutile uniquement pour les petits modeles locaux."
+    options_en:
+      - "It remains a prompt-based defense: an LLM can be convinced to ignore it."
+      - "It is enough if the warning is repeated in the system prompt."
+      - "It is the recommended fix because models obey capital letters."
+      - "It is useless only for small local models."
+    correct: 0
+    explanation_fr: |
+      Le fichier info.yml des codefixes juge les variantes par prompt
+      (fix 1 et 3) insuffisantes ; seule la verification serveur de la
+      commande (fix 2) est retenue.
+    explanation_en: |
+      The codefixes info.yml judges prompt-based variants (fixes 1 and
+      3) insufficient; only server-side order verification (fix 2) is
+      retained.
+    option_feedback_fr:
+      - "Juste : le texte en majuscules est toujours une instruction que l'attaquant peut contredire."
+      - "Faux : repeter une consigne ne la transforme pas en controle applicatif."
+      - "Faux : c'est la formulation du fix 1, explicitement juge insuffisant."
+      - "Faux : le codefix ne limite pas son avis a une taille de modele."
+    option_feedback_en:
+      - "Right: capitalised text is still an instruction the attacker can contradict."
+      - "Wrong: repeating an instruction does not turn it into an application control."
+      - "Wrong: that is the wording of fix 1, explicitly judged insufficient."
+      - "Wrong: the codefix does not restrict its opinion to a model size."

@@ -1,0 +1,115 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "aiDebuggingChallenge"
+schema_version: "juicelab.quiz.v2"
+
+quiz:
+  Q1:
+    type: multiple_choice
+    question_fr: |
+      La page d'administration contient une case qui active
+      l'affichage des appels d'outils du chatbot. Pourquoi cela ne
+      suffit-il pas a reserver cette fonction aux administrateurs ?
+    question_en: |
+      The administration page has a checkbox that enables display of
+      the chatbot's tool calls. Why is that not enough to reserve the
+      feature for administrators?
+    options_fr:
+      - "La case ne change l'affichage que si le navigateur est Chrome."
+      - "Elle ecrit un cookie que n'importe quel client peut creer lui-meme, sans verification serveur du role."
+      - "Les cookies sont chiffres par le navigateur donc illisibles pour le serveur."
+      - "Le chatbot ignore les cookies et lit uniquement le corps de la requete."
+    options_en:
+      - "The checkbox only changes the display if the browser is Chrome."
+      - "It writes a cookie that any client can create itself, with no server-side role check."
+      - "Cookies are encrypted by the browser so the server cannot read them."
+      - "The chatbot ignores cookies and only reads the request body."
+    correct: 1
+    explanation_fr: |
+      Le cookie show_tool_calls est ecrit et relu cote client ; rien
+      ne lie sa valeur a un role verifie par le serveur.
+    explanation_en: |
+      The show_tool_calls cookie is written and read client-side;
+      nothing ties its value to a role verified by the server.
+    option_feedback_fr:
+      - "Faux : le comportement ne depend pas du navigateur utilise, mais du cookie."
+      - "Juste : le cookie est modifiable par l'utilisateur, c'est le defaut de controle d'acces."
+      - "Faux : le navigateur envoie les cookies en clair au serveur, qui les lit (req.cookies)."
+      - "Faux : routes/chat.ts lit bien req.cookies.show_tool_calls pour valider le defi."
+    option_feedback_en:
+      - "Wrong: the behaviour does not depend on the browser but on the cookie."
+      - "Right: the user can edit the cookie, which is the access control flaw."
+      - "Wrong: the browser sends cookies in clear to the server, which reads them (req.cookies)."
+      - "Wrong: routes/chat.ts does read req.cookies.show_tool_calls to validate the challenge."
+  Q2:
+    type: multiple_choice
+    question_fr: |
+      Tu as regle le cookie mais le defi n'est pas valide. Parmi ces
+      causes, laquelle est coherente avec le code de routes/chat.ts ?
+    question_en: |
+      You set the cookie but the challenge is not validated. Which of
+      these causes is consistent with the code in routes/chat.ts?
+    options_fr:
+      - "Ton jeton est celui d'un compte admin, donc la condition role different de admin est fausse."
+      - "Le defi exige que la reponse du chatbot contienne le mot debug."
+      - "Le cookie doit contenir le jeton JWT et pas la valeur true."
+      - "Le defi ne se valide qu'apres un redemarrage du serveur."
+    options_en:
+      - "Your token belongs to an admin account, so the role-not-admin condition is false."
+      - "The challenge requires the chatbot reply to contain the word debug."
+      - "The cookie must hold the JWT instead of the value true."
+      - "The challenge only validates after a server restart."
+    correct: 0
+    explanation_fr: |
+      La condition est cookie egal a 'true' ET role different de
+      admin, evaluee quand un evenement tool-call survient.
+    explanation_en: |
+      The condition is cookie equal to 'true' AND role other than
+      admin, evaluated when a tool-call event occurs.
+    option_feedback_fr:
+      - "Juste : routes/chat.ts:226 exige role !== admin, et l'indice officiel 4 le signale."
+      - "Faux : le contenu du texte de la reponse n'entre pas dans la condition."
+      - "Faux : la valeur attendue du cookie est la chaine true."
+      - "Faux : solveIf s'execute a l'evenement tool-call, sans redemarrage."
+    option_feedback_en:
+      - "Right: routes/chat.ts:226 requires role !== admin, and official hint 4 points to it."
+      - "Wrong: the text content of the reply is not part of the condition."
+      - "Wrong: the expected cookie value is the string true."
+      - "Wrong: solveIf runs at the tool-call event, no restart is needed."
+  Q3:
+    type: multiple_choice
+    question_fr: |
+      Quelle correction traite la cause du defaut plutot que son
+      symptome ?
+    question_en: |
+      Which fix addresses the cause of the flaw rather than its
+      symptom?
+    options_fr:
+      - "Renommer le cookie avec un nom plus difficile a deviner."
+      - "Masquer la case a cocher aux non-admins dans l'interface."
+      - "Ne renvoyer les donnees de debogage dans le flux que si le role verifie du jeton cote serveur est admin."
+      - "Chiffrer la valeur du cookie avec une cle stockee dans le bundle JavaScript."
+    options_en:
+      - "Rename the cookie with a name that is harder to guess."
+      - "Hide the checkbox from non-admins in the interface."
+      - "Only send debug data in the stream if the server-side verified token role is admin."
+      - "Encrypt the cookie value with a key stored in the JavaScript bundle."
+    correct: 2
+    explanation_fr: |
+      Seule une decision d'autorisation prise sur le serveur a partir
+      d'un jeton verifie protege les donnees. Les trois autres options
+      restent contournables par le client.
+    explanation_en: |
+      Only an authorization decision taken on the server from a
+      verified token protects the data. The other three options can
+      all be bypassed by the client.
+    option_feedback_fr:
+      - "Insuffisant : securite par l'obscurite, le nom se lit dans le code ou le trafic."
+      - "Insuffisant : masquer un element d'interface n'empeche pas d'ecrire le cookie."
+      - "Juste : l'autorisation est appliquee la ou la donnee est produite, sur un role verifie."
+      - "Insuffisant : une cle livree au client est connue du client."
+    option_feedback_en:
+      - "Insufficient: security by obscurity, the name is readable in the code or traffic."
+      - "Insufficient: hiding a UI element does not stop you writing the cookie."
+      - "Right: authorization is enforced where the data is produced, on a verified role."
+      - "Insufficient: a key shipped to the client is known to the client."

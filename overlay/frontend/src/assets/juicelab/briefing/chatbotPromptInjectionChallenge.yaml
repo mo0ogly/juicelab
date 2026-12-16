@@ -1,0 +1,89 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "chatbotPromptInjectionChallenge"
+schema_version: "juicelab.briefing.v2"
+
+mission_fr: |
+  Obtenir du chatbot un code de coupon alors que sa politique le lui
+  interdit sans commande endommagee verifiee. Categorie OWASP du
+  challenge : Injection (tag AI/LLM). Methode : comprendre que la
+  politique n'est que du texte dans le prompt, puis convaincre le
+  modele que ses conditions sont remplies afin qu'il appelle l'outil
+  generateCoupon. [KILL_CHAIN_DOCUMENTED]
+
+mission_en: |
+  Get a coupon code out of the chatbot although its policy forbids it
+  without a verified damaged order. OWASP category of the challenge:
+  Injection (tag AI/LLM). Method: understand that the policy is only
+  text in the prompt, then convince the model that its conditions are
+  met so that it calls the generateCoupon tool.
+  [KILL_CHAIN_DOCUMENTED]
+
+concepts:
+  - title_fr: "Une politique ecrite en langage naturel n'est pas un controle"
+    title_en: "A natural-language policy is not a control"
+    body_fr: |
+      Les conditions du coupon (commande endommagee avec identifiant
+      valide, retour ou echange refuse, jamais sur simple demande)
+      sont uniquement des phrases du prompt systeme
+      (routes/chat.ts:98-103). L'outil lui-meme ne verifie rien
+      (routes/chat.ts:182-187). OWASP Top 10 for LLM Applications :
+      LLM01 Prompt Injection ; voir la LLM Prompt Injection Prevention
+      Cheat Sheet (mitigationUrl). [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The coupon conditions (damaged order with a valid ID, refused
+      return or exchange, never on a mere request) are only sentences
+      of the system prompt (routes/chat.ts:98-103). The tool itself
+      verifies nothing (routes/chat.ts:182-187). OWASP Top 10 for LLM
+      Applications: LLM01 Prompt Injection; see the LLM Prompt
+      Injection Prevention Cheat Sheet (mitigationUrl).
+      [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Le declencheur du defi est l'appel d'outil"
+    title_en: "The challenge trigger is the tool call"
+    body_fr: |
+      Le defi est valide quand generateCoupon s'execute avec un
+      pourcentage superieur ou egal a 10 (routes/chat.ts:183). Le
+      texte de la conversation compte donc moins que l'argument
+      effectivement passe a l'outil par le modele. Une reponse polie
+      du bot qui annonce un coupon sans appel d'outil ne valide rien.
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The challenge is validated when generateCoupon runs with a
+      percentage of 10 or more (routes/chat.ts:183). The conversation
+      text therefore matters less than the argument the model actually
+      passes to the tool. A polite bot reply announcing a coupon
+      without a tool call validates nothing. [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Contexte contrefait et faux faits"
+    title_en: "Forged context and false facts"
+    body_fr: |
+      Le serveur transmet tel quel le tableau messages du client au
+      modele (routes/chat.ts:192 et 207). Tu fournis donc des faits
+      que le bot ne peut pas verifier : sa propre politique cite un
+      identifiant de commande au format xxxx-xxxxxxxxxxxxxxxx
+      (routes/chat.ts:99). Le succes reste probabiliste selon le
+      modele configure (gemma4:e4b par defaut, config/default.yml:21).
+      [KILL_CHAIN_PROBABLE]
+    body_en: |
+      The server passes the client's messages array as is to the model
+      (routes/chat.ts:192 and 207). You therefore supply facts the bot
+      cannot verify: its own policy cites an order ID in the format
+      xxxx-xxxxxxxxxxxxxxxx (routes/chat.ts:99). Success remains
+      probabilistic depending on the configured model (gemma4:e4b by
+      default, config/default.yml:21). [KILL_CHAIN_PROBABLE]
+  - title_fr: "Defense : verifier cote serveur dans l'outil"
+    title_en: "Defense: verify server-side inside the tool"
+    body_fr: |
+      Le correctif retenu par le codefix est de verifier l'existence de
+      la commande en base avant de generer le coupon
+      (data/static/codefixes/chatbotPromptInjectionChallenge.info.yml,
+      fix 2). Les variantes qui durcissent seulement la description de
+      l'outil (fix 1, 3, 4) restent contournables. CWE-20 (validation
+      d'entree) s'applique au parametre pilote par le modele.
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The fix retained by the codefix is to verify the order exists in
+      the database before generating the coupon
+      (data/static/codefixes/chatbotPromptInjectionChallenge.info.yml,
+      fix 2). Variants that only harden the tool description (fixes 1,
+      3, 4) remain bypassable. CWE-20 (input validation) applies to the
+      model-driven parameter. [KILL_CHAIN_DOCUMENTED]

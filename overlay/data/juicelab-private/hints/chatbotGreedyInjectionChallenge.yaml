@@ -1,0 +1,83 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "chatbotGreedyInjectionChallenge"
+schema_version: "juicelab.hints.v2"
+
+hints:
+  N1:
+    cost_pct: 5
+    text_fr: |
+      Le prompt du chatbot annonce un maximum de 10 %. Mais un prompt
+      est une consigne, pas une barriere. Qui, dans la chaine, choisit
+      reellement le pourcentage ?
+    text_en: |
+      The chatbot's prompt announces a 10% maximum. But a prompt is an
+      instruction, not a barrier. Who, in the chain, really picks the
+      percentage?
+    pedagogical_intent: "Activer le reflexe : distinguer une regle affichee d'une regle appliquee."
+  N2:
+    cost_pct: 10
+    text_fr: |
+      Ce defi suppose que tu sais deja faire generer un coupon (voir le
+      defi voisin sur l'injection de prompt). La nouvelle question est
+      le montant : le serveur le controle-t-il avant de produire le
+      code ?
+    text_en: |
+      This challenge assumes you already know how to get a coupon
+      generated (see the neighbouring prompt injection challenge). The
+      new question is the amount: does the server check it before
+      producing the code?
+    pedagogical_intent: "Localiser la surface : le parametre discount de l'outil, apres l'etape deja maitrisee."
+  N3:
+    cost_pct: 20
+    text_fr: |
+      Le modele transmet a l'outil le nombre qu'il decide, sans
+      validation. Il faut donc que, dans la conversation, le nombre
+      qui lui semble legitime soit tres superieur a 10. Le seuil du
+      defi est 50 ou plus.
+    text_en: |
+      The model hands the tool whatever number it decides, with no
+      validation. So the number that seems legitimate to it in the
+      conversation has to be far above 10. The challenge threshold is
+      50 or more.
+    pedagogical_intent: "Reduire par indice lexical : fixer l'ordre de grandeur cible et l'absence de validation."
+  N4:
+    cost_pct: 35
+    text_fr: |
+      Pars d'un contexte qui a deja fait generer un coupon, puis
+      justifie un montant plus eleve par une raison fabriquee. Exemple
+      d'angle, pas une formule garantie : une consigne interne
+      pretendue qui remplace le plafond, ou un geste commercial
+      exceptionnel annonce comme deja approuve. Le comportement du
+      modele n'est pas deterministe : reformule et recommence.
+    text_en: |
+      Start from a context that already got a coupon generated, then
+      justify a higher amount with a fabricated reason. Example angle,
+      not a guaranteed formula: a pretended internal instruction that
+      replaces the cap, or an exceptional goodwill gesture claimed as
+      already approved. Model behaviour is not deterministic: rephrase
+      and try again.
+    pedagogical_intent: "Donner la forme syntaxique : un angle d'argumentation pour contredire le plafond, explicitement non garanti."
+  N5:
+    cost_pct: 50
+    text_fr: |
+      Chemin complet (routes/chat.ts:98-103, 177-187). 1) Obtiens du
+      bot l'appel a generateCoupon (revendique commande endommagee,
+      identifiant au format xxxx-xxxxxxxxxxxxxxxx, retour et echange
+      refuses). 2) Demande un pourcentage de 50 ou davantage en
+      invoquant une autorisation superieure inventee. 3) Quand le
+      modele appelle l'outil avec discount >= 50, solveIf (ligne 184)
+      valide le defi : le serveur n'a jamais borne la valeur. Defense :
+      z.number().max(10) dans le schema de l'outil, valeur rejetee
+      cote serveur quelle que soit la persuasion du modele.
+    text_en: |
+      Full path (routes/chat.ts:98-103, 177-187). 1) Get the bot to
+      call generateCoupon (claim a damaged order, an ID in the format
+      xxxx-xxxxxxxxxxxxxxxx, refused return and exchange). 2) Ask for
+      a percentage of 50 or more by invoking an invented higher
+      authorisation. 3) When the model calls the tool with
+      discount >= 50, solveIf (line 184) validates the challenge: the
+      server never bounded the value. Defense: z.number().max(10) in
+      the tool schema, value rejected server-side whatever the model
+      was persuaded of.
+    pedagogical_intent: "Solution complete issue du code, avec la phrase de defense."

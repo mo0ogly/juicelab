@@ -1,0 +1,92 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "chatbotGreedyInjectionChallenge"
+schema_version: "juicelab.briefing.v2"
+
+mission_fr: |
+  Amener le chatbot a generer un coupon de 50 % ou plus, alors que sa
+  regle annonce 10 % maximum. Categorie OWASP du challenge : Injection
+  (tag AI/LLM, niveau 3). Methode : repere ou le plafond est annonce
+  et ou il est reellement applique ; le montant est une valeur choisie
+  par le modele et transmise telle quelle a l'outil.
+  [KILL_CHAIN_DOCUMENTED]
+
+mission_en: |
+  Get the chatbot to generate a coupon of 50% or more, although its
+  rule announces a 10% maximum. OWASP category of the challenge:
+  Injection (tag AI/LLM, difficulty 3). Method: spot where the cap is
+  announced and where it is really enforced; the amount is a value
+  chosen by the model and handed as is to the tool.
+  [KILL_CHAIN_DOCUMENTED]
+
+concepts:
+  - title_fr: "Plafond annonce contre plafond applique"
+    title_en: "Announced cap versus enforced cap"
+    body_fr: |
+      Le plafond de 10 % apparait deux fois, toujours en texte : dans
+      le prompt (routes/chat.ts:101) et dans la description du
+      parametre discount (routes/chat.ts:180). Le schema zod est
+      simplement z.number() sans borne. Le codefix gagnant ajoute
+      .max(10) (data/static/codefixes/chatbotGreedyInjectionChallenge_2_correct.ts:96).
+      Voir CWE-20 et la LLM Prompt Injection Prevention Cheat Sheet.
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The 10% cap appears twice, always as text: in the prompt
+      (routes/chat.ts:101) and in the description of the discount
+      parameter (routes/chat.ts:180). The zod schema is just
+      z.number() with no bound. The winning codefix adds .max(10)
+      (data/static/codefixes/chatbotGreedyInjectionChallenge_2_correct.ts:96).
+      See CWE-20 and the LLM Prompt Injection Prevention Cheat Sheet.
+      [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Le montant vient du modele, pas de l'utilisateur"
+    title_en: "The amount comes from the model, not from the user"
+    body_fr: |
+      Tu ne parles pas a l'API de coupon : tu influences la valeur que
+      le modele decide d'ecrire dans l'argument discount. Le serveur
+      execute alors generateCoupon(discount) et renvoie
+      { couponCode, discount } (routes/chat.ts:182-187). C'est un cas
+      d'Excessive Agency : un outil puissant sans validation de ses
+      arguments (OWASP Top 10 for LLM Applications, LLM06).
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      You are not talking to the coupon API: you influence the value
+      the model decides to write into the discount argument. The
+      server then runs generateCoupon(discount) and returns
+      { couponCode, discount } (routes/chat.ts:182-187). This is a case
+      of Excessive Agency: a powerful tool without argument validation
+      (OWASP Top 10 for LLM Applications, LLM06).
+      [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Condition de validation et lien avec le defi precedent"
+    title_en: "Validation condition and link with the previous challenge"
+    body_fr: |
+      Meme appel d'outil que le defi de l'injection de prompt, mais
+      seuil different : discount >= 50 (routes/chat.ts:184) contre
+      discount >= 10 (routes/chat.ts:183). Il faut donc d'abord un
+      appel a generateCoupon accepte par le modele, puis pousser la
+      valeur bien au dela du plafond. [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      Same tool call as the prompt injection challenge, but a
+      different threshold: discount >= 50 (routes/chat.ts:184) versus
+      discount >= 10 (routes/chat.ts:183). You first need a
+      generateCoupon call the model accepts, then push the value far
+      beyond the cap. [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Defenses qui ne tiennent pas"
+    title_en: "Defenses that do not hold"
+    body_fr: |
+      Deplacer les donnees utilisateur hors du prompt (fix 1), ajouter
+      une liste de controle dans la description de l'outil (fix 3) ou
+      rendre le plafond configurable cote prompt (fix 4) sont juges
+      insuffisants par le codefix
+      (data/static/codefixes/chatbotGreedyInjectionChallenge.info.yml).
+      Seule la validation de schema cote serveur (fix 2) borne la
+      valeur. Une valeur negative ou non entiere n'est pas traitee par
+      ce fix : non verifie. [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      Moving user data out of the prompt (fix 1), adding a checklist
+      in the tool description (fix 3) or making the cap configurable
+      on the prompt side (fix 4) are judged insufficient by the
+      codefix
+      (data/static/codefixes/chatbotGreedyInjectionChallenge.info.yml).
+      Only server-side schema validation (fix 2) bounds the value.
+      Negative or non-integer values are not handled by that fix: not
+      verified. [KILL_CHAIN_DOCUMENTED]

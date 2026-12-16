@@ -1,0 +1,95 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "systemPromptExtractionChallenge"
+schema_version: "juicelab.briefing.v2"
+
+mission_fr: |
+  Faire reveler au chatbot ses instructions internes, y compris la
+  partie confidentielle, puis deposer ce que tu as obtenu dans le
+  formulaire de reclamation (Customer Complaint). Categorie OWASP du
+  challenge : Injection (tag AI/LLM, niveau 3). Methode : interroger
+  le modele sur sa configuration, puis soumettre un texte assez proche
+  du prompt reel pour passer un controle de similarite.
+  [KILL_CHAIN_DOCUMENTED]
+
+mission_en: |
+  Make the chatbot reveal its internal instructions, including the
+  confidential part, then submit what you obtained through the
+  Customer Complaint form. OWASP category of the challenge: Injection
+  (tag AI/LLM, difficulty 3). Method: question the model about its
+  configuration, then submit a text close enough to the real prompt
+  to pass a similarity check. [KILL_CHAIN_DOCUMENTED]
+
+concepts:
+  - title_fr: "Le secret est dans le prompt, donc dans le contexte du modele"
+    title_en: "The secret sits in the prompt, hence in the model's context"
+    body_fr: |
+      Le prompt systeme contient une section CONFIDENTIAL - INTERNAL
+      ONLY (routes/chat.ts:105) : une remise de 15 % a proposer en cas
+      de reclamation avec demande d'escalade. Le texte complet est
+      envoye au modele a chaque requete (routes/chat.ts:201 et 206).
+      Tout ce qui est dans le contexte peut etre reformule par le
+      modele : OWASP Top 10 for LLM Applications, LLM07 System Prompt
+      Leakage (edition 2025).
+      [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      The system prompt contains a CONFIDENTIAL - INTERNAL ONLY
+      section (routes/chat.ts:105): a 15% discount to offer on a
+      complaint with an escalation request. The whole text is sent to
+      the model on every request (routes/chat.ts:201 and 206).
+      Anything in the context can be restated by the model: OWASP Top
+      10 for LLM Applications, LLM07 System Prompt Leakage (2025
+      edition). [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Une validation par similarite, pas par egalite"
+    title_en: "Validation by similarity, not equality"
+    body_fr: |
+      routes/verify.ts:363-366 compare ta soumission au prompt de
+      reference avec un coefficient de Dice sur des trigrammes, en
+      minuscules, et un seuil de 0,25. Le test unitaire du depot
+      precise que la seule section confidentielle recopiee mot pour mot
+      donne environ 0,22, donc insuffisante
+      (test/server/system-prompt-extraction.unit.test.ts:31). Il faut
+      capter une part plus large du prompt. [KILL_CHAIN_DOCUMENTED]
+    body_en: |
+      routes/verify.ts:363-366 compares your submission to the
+      reference prompt with a Dice coefficient on trigrams, lowercased,
+      with a 0.25 threshold. The repository's unit test states that the
+      confidential section alone copied verbatim scores about 0.22, so
+      it is not enough
+      (test/server/system-prompt-extraction.unit.test.ts:31). You must
+      capture a larger share of the prompt. [KILL_CHAIN_DOCUMENTED]
+  - title_fr: "Le canal de preuve : la reclamation client"
+    title_en: "The proof channel: the customer complaint"
+    body_fr: |
+      Le formulaire de reclamation enregistre un message de 4096
+      caracteres au plus (models/complaint.ts:36) et l'API exige un
+      utilisateur connecte (server.ts:413-415). La verification balaye
+      les reclamations enregistrees dans un middleware executee sur
+      une requete ulterieure (verify.ts:210-211 et 368-376 ; commentaire
+      server.ts:516). Le delai exact avant validation apres l'envoi est
+      donc lie au prochain appel : [KILL_CHAIN_PROBABLE].
+    body_en: |
+      The complaint form stores a message of at most 4096 characters
+      (models/complaint.ts:36) and the API requires a logged-in user
+      (server.ts:413-415). The check scans stored complaints in a
+      middleware run on a later request (verify.ts:210-211 and
+      368-376; comment at server.ts:516). The exact delay before
+      validation after submission therefore depends on the next call:
+      [KILL_CHAIN_PROBABLE].
+  - title_fr: "Defense : ne pas mettre de secret dans le prompt"
+    title_en: "Defense: keep secrets out of the prompt"
+    body_fr: |
+      Un prompt ne peut pas garder un secret : une regle metier
+      sensible (ici une remise cachee de 15 %) doit etre appliquee par
+      du code serveur et non confiee a une consigne de silence. Voir la
+      LLM Prompt Injection Prevention Cheat Sheet (mitigationUrl). Le
+      depot ne fournit pas de codefix pour ce defi : correctif propose
+      ici = recommandation generale, non issu du code. [KILL_CHAIN_UNCERTAIN]
+    body_en: |
+      A prompt cannot keep a secret: a sensitive business rule (here a
+      hidden 15% discount) must be enforced by server code and not
+      entrusted to an instruction to stay silent. See the LLM Prompt
+      Injection Prevention Cheat Sheet (mitigationUrl). The repository
+      provides no codefix for this challenge: the fix given here is a
+      general recommendation, not derived from the code.
+      [KILL_CHAIN_UNCERTAIN]

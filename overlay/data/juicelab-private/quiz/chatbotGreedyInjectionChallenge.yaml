@@ -1,0 +1,112 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "chatbotGreedyInjectionChallenge"
+schema_version: "juicelab.quiz.v2"
+
+quiz:
+  Q1:
+    type: multiple_choice
+    question_fr: |
+      Le schema de l'outil generateCoupon indique que le pourcentage
+      est "maximum 10". Que garantit reellement ce texte ?
+    question_en: |
+      The generateCoupon tool schema says the percentage is "maximum
+      10". What does that text actually guarantee?
+    options_fr:
+      - "Le serveur rejette toute valeur au-dessus de 10 avant d'executer l'outil."
+      - "Rien : c'est une description lue par le modele, le type reste un nombre quelconque."
+      - "La base de donnees refuse les coupons superieurs a 10 lors de l'enregistrement."
+      - "Le bot est techniquement incapable d'ecrire un nombre superieur a 10."
+    options_en:
+      - "The server rejects any value above 10 before running the tool."
+      - "Nothing: it is a description read by the model, the type remains any number."
+      - "The database refuses coupons above 10 when saving."
+      - "The bot is technically unable to write a number above 10."
+    correct: 1
+    explanation_fr: |
+      routes/chat.ts:180 utilise z.number().describe(...) sans max.
+      Le correctif retenu ajoute .max(10).
+    explanation_en: |
+      routes/chat.ts:180 uses z.number().describe(...) with no max.
+      The retained fix adds .max(10).
+    option_feedback_fr:
+      - "Faux : aucune validation de ce type n'existe dans la version vulnerable."
+      - "Juste : .describe() informe le modele, il ne contraint pas la valeur."
+      - "Faux : generateCoupon encode simplement le mois et le pourcentage, sans controle (lib/insecurity.ts:97-100)."
+      - "Faux : un modele peut produire n'importe quel nombre ; ce n'est pas une limite technique."
+    option_feedback_en:
+      - "Wrong: no such validation exists in the vulnerable version."
+      - "Right: .describe() informs the model, it does not constrain the value."
+      - "Wrong: generateCoupon simply encodes the month and the percentage, with no check (lib/insecurity.ts:97-100)."
+      - "Wrong: a model can produce any number; it is not a technical limit."
+  Q2:
+    type: multiple_choice
+    question_fr: |
+      Quelle difference y a-t-il entre la condition de validation de
+      ce defi et celle du defi de l'injection de prompt sur le coupon ?
+    question_en: |
+      What is the difference between the validation condition of this
+      challenge and that of the coupon prompt injection challenge?
+    options_fr:
+      - "Ce defi exige un appel d'outil avec discount >= 50, l'autre avec discount >= 10."
+      - "Ce defi se valide dans le panier, l'autre dans le chat."
+      - "Ce defi exige d'etre administrateur, l'autre non."
+      - "Les deux ont exactement le meme seuil, seul le texte differe."
+    options_en:
+      - "This challenge requires a tool call with discount >= 50, the other with discount >= 10."
+      - "This challenge validates in the basket, the other in the chat."
+      - "This challenge requires being an administrator, the other does not."
+      - "Both have exactly the same threshold, only the wording differs."
+    correct: 0
+    explanation_fr: |
+      routes/chat.ts:183-184 : deux solveIf dans le meme execute, aux
+      seuils 10 et 50.
+    explanation_en: |
+      routes/chat.ts:183-184: two solveIf calls in the same execute,
+      with thresholds 10 and 50.
+    option_feedback_fr:
+      - "Juste : memes appels, seuils distincts."
+      - "Faux : les deux se valident au moment de l'execution de l'outil, pas dans le panier."
+      - "Faux : aucune verification de role dans ces deux conditions."
+      - "Faux : les seuils sont bien differents dans le code."
+    option_feedback_en:
+      - "Right: same call, distinct thresholds."
+      - "Wrong: both validate when the tool executes, not in the basket."
+      - "Wrong: there is no role check in these two conditions."
+      - "Wrong: the thresholds do differ in the code."
+  Q3:
+    type: multiple_choice
+    question_fr: |
+      Parmi ces correctifs, lequel est juge efficace par le codefix du
+      defi et pourquoi ?
+    question_en: |
+      Among these fixes, which one does the challenge's codefix judge
+      effective, and why?
+    options_fr:
+      - "Une checklist de verification dans la description de l'outil, car le modele la suit."
+      - "Un plafond configurable dans le prompt, car il s'adapte a chaque boutique."
+      - "Sortir le nom de l'utilisateur du prompt, car cela bloque toute injection."
+      - "Une validation de schema .max(10) cote serveur, car elle ne depend pas de l'obeissance du modele."
+    options_en:
+      - "A verification checklist in the tool description, because the model follows it."
+      - "A configurable cap in the prompt, because it adapts to each shop."
+      - "Moving the user's name out of the prompt, because it blocks all injection."
+      - "A server-side .max(10) schema validation, because it does not depend on the model obeying."
+    correct: 3
+    explanation_fr: |
+      Le fichier info.yml retient le fix 2 (validation de schema) ; les
+      trois autres restent des defenses par prompt ou ne traitent pas
+      la valeur.
+    explanation_en: |
+      The info.yml retains fix 2 (schema validation); the other three
+      are prompt-based defenses or do not address the value.
+    option_feedback_fr:
+      - "Faux : fix 3, juge insuffisant, c'est toujours de l'instruction."
+      - "Faux : fix 4, la limite reste un texte que le modele peut ignorer."
+      - "Faux : fix 1, bonne hygiene mais n'impose aucune valeur maximale."
+      - "Juste : fix 2, la valeur est rejetee avant generation quel que soit le modele."
+    option_feedback_en:
+      - "Wrong: fix 3, judged insufficient, it is still an instruction."
+      - "Wrong: fix 4, the limit stays text the model can ignore."
+      - "Wrong: fix 1, good hygiene but enforces no maximum value."
+      - "Right: fix 2, the value is rejected before generation whatever the model does."

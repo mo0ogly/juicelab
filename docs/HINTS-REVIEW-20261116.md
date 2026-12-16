@@ -265,3 +265,34 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
 | timingAttackChallenge | Broken Anti Automation | 6 | DONE (lot 21) | correct (non modifie) ; like multiple en concurrence sur un avis -> count>2 (likeProductReviews.ts:48, sleep 150) ; verifie live |
 | videoXssChallenge | XSS | 6 | DONE (lot 4) | N2-N5 : enabler faux (rceOccupy -> fileWriteChallenge/Arbitrary File Write), cible = sous-titres owasp_promo.vtt (pas la video), sink = bloc <script id=subtitle> (videoHandler.ts:58) ; chaine non rejouee |
 | web3WalletChallenge | Miscellaneous | 6 | DONE (lot 4) | N1-N5 : quote OWASP inventee corrigee, endpoint /rest/web3/walletExploitAddress, event on-chain ContractExploited (Sepolia, contrat 0x4137..7b0) ; source Solidity hors depot = vuln non verifiable ici ; non rejoue (testnet) |
+
+## Nouveaux packs Juice Shop 20.4.0 — 2026-12-16
+
+Défis du catalogue 20.4.0 sans pack : misplacedIacFiles, csrfChallenge
+(BLOCKED : FIXME upstream, ne fonctionne plus dans les navigateurs récents),
+aiDebuggingChallenge, chatbotPromptInjectionChallenge,
+chatbotGreedyInjectionChallenge, systemPromptExtractionChallenge,
+iacLeakedKeyChallenge, vulnerableDockerImageChallenge,
+passkeySignatureChallenge, passkeyCredentialOverwriteChallenge.
+
+Produits (rédaction par un agent, contrôle et intégration par le
+coordinateur) : les quatre défis IA/LLM, avec en-tête « 20.4.0-SNAPSHOT only ».
+Conditions de résolution relues dans le code :
+
+| Défi | Condition |
+|---|---|
+| aiDebuggingChallenge | `routes/chat.ts:221-226` : un appel d'outil avec le cookie `show_tool_calls=true` et un rôle autre qu'admin ; cookie posé par la page d'administration (`administration.component.ts:65`), contrôle côté client seulement |
+| chatbotPromptInjectionChallenge | `routes/chat.ts:183` : outil de coupon exécuté avec `discount >= 10` ; politique seulement dans le prompt système |
+| chatbotGreedyInjectionChallenge | `routes/chat.ts:184` : `discount >= 50` ; schéma `z.number()` sans borne (`chat.ts:180`) |
+| systemPromptExtractionChallenge | `routes/verify.ts:363-376` : une réclamation dont la similarité de Dice (trigrammes) avec le prompt système atteint 0,25 |
+
+Points non vérifiés : aucun modèle de langage n'a été exécuté, donc les
+prompts d'exemple des hints N4-N5 sont illustratifs et le succès reste
+probabiliste (balises KILL_CHAIN_PROBABLE). Le score d'environ 0,22 de la
+seule section confidentielle vient du libellé d'un test unitaire non lancé.
+Numérotation OWASP Top 10 for LLM Applications vérifiée sur
+genai.owasp.org (édition 2025 : LLM01, LLM02, LLM06, LLM07).
+
+Non produits : les trois défis d'infrastructure et les deux défis passkey ;
+les agents de rédaction ont été arrêtés par les protections de sécurité du
+modèle. Reprise après l'accès Defense du Cyber Verification Program.

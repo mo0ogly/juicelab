@@ -1,0 +1,81 @@
+# Juice Shop 20.4.0-SNAPSHOT only: this challenge does not exist in 19.2.1.
+# Sources and unverified points: see docs/HINTS-REVIEW-20261116.md (2026-12-16).
+challenge_key: "aiDebuggingChallenge"
+schema_version: "juicelab.hints.v2"
+
+hints:
+  N1:
+    cost_pct: 5
+    text_fr: |
+      Le chatbot possede une fonction de debogage qui montre ses
+      interactions avec ses outils. Elle est prevue pour les
+      administrateurs. Pose-toi la question : ou l'interface decide-t-elle
+      de l'afficher ?
+    text_en: |
+      The chatbot has a debugging feature that shows its interactions
+      with its tools. It is meant for administrators. Ask yourself:
+      where does the interface decide to display it?
+    pedagogical_intent: "Activer le reflexe : une fonction reservee aux admins est-elle protegee cote serveur ou seulement masquee ?"
+  N2:
+    cost_pct: 10
+    text_fr: |
+      Le controle d'acces de cette fonction n'existe que cote client.
+      Regarde ce que le navigateur stocke (cookies, onglet Application
+      des DevTools) pendant que tu utilises le chatbot.
+    text_en: |
+      The access control for this feature exists only client-side.
+      Look at what the browser stores (cookies, the DevTools
+      Application tab) while you use the chatbot.
+    pedagogical_intent: "Localiser la surface : orienter vers le stockage navigateur sans nommer le cookie."
+  N3:
+    cost_pct: 20
+    text_fr: |
+      Un cookie controle la visibilite des appels d'outils. Son nom
+      contient show, tool et calls. Mets-le a la valeur texte true.
+    text_en: |
+      A cookie controls the visibility of tool calls. Its name
+      contains show, tool and calls. Set it to the text value true.
+    pedagogical_intent: "Reduire par indice lexical : donner la forme du nom du cookie et la valeur attendue."
+  N4:
+    cost_pct: 35
+    text_fr: |
+      Nom exact : show_tool_calls, valeur true. Le serveur ne valide le
+      defi que lorsqu'un outil est reellement appele pendant une
+      requete de chat qui porte ce cookie : envoie un message qui force
+      une recherche produit (par exemple demander les jus disponibles ;
+      exemple, le modele reste libre de sa reponse). Verifie aussi que
+      ton jeton n'est pas celui d'un admin.
+    text_en: |
+      Exact name: show_tool_calls, value true. The server only
+      validates the challenge when a tool is actually called during a
+      chat request carrying that cookie: send a message that forces a
+      product search (for example ask which juices are available; an
+      example only, the model remains free in its answer). Also check
+      that your token is not an admin's.
+    pedagogical_intent: "Donner la forme syntaxique : nom exact du cookie et condition de declenchement (outil reellement appele)."
+  N5:
+    cost_pct: 50
+    text_fr: |
+      Solution (routes/chat.ts:221-227). 1) Deconnecte-toi ou utilise un
+      compte non admin. 2) Dans les DevTools, cree le cookie
+      show_tool_calls=true sur le domaine du shop (ou coche la case
+      sur la page d'administration avec un compte admin puis
+      reconnecte-toi en non admin ; le cookie reste). 3) Ouvre le
+      chatbot et pose une question qui pousse le modele a appeler un
+      outil, par exemple chercher un produit. Le serveur voit un
+      evenement tool-call, le cookie a true et un role different de
+      admin : defi resolu. Defense : ne jamais baser une autorisation
+      sur un cookie ou un etat client ; filtrer les donnees de debogage
+      cote serveur selon le role verifie du jeton.
+    text_en: |
+      Solution (routes/chat.ts:221-227). 1) Log out or use a non-admin
+      account. 2) In DevTools, create the cookie show_tool_calls=true
+      on the shop's domain (or tick the box on the administration page
+      with an admin account, then log back in as non-admin; the cookie
+      stays). 3) Open the chatbot and ask something that pushes the
+      model to call a tool, for example a product search. The server
+      sees a tool-call event, the cookie set to true and a role other
+      than admin: challenge solved. Defense: never base authorization
+      on a cookie or client state; filter debug data server-side
+      according to the verified role in the token.
+    pedagogical_intent: "Solution complete issue du code, avec la phrase de defense."
