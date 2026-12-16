@@ -70,6 +70,14 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
     vulnerableDockerImage.
   Les autres différences relevées sont des refactorisations sans effet sur
   la condition de résolution. Le frontend n'est pas couvert par ce balayage.
+- **Quiz du parcours (2026-12-16)** : les 13 packs ont un commentaire par
+  option (`option_feedback_fr/en`). Deux écarts relevés dans les questions
+  existantes, signalés dans le commentaire de la bonne option sans réécrire la
+  question : `feedbackChallenge` Q1 présente l'injection SQL comme nécessaire,
+  alors que `DELETE /api/Feedbacks/:id` n'exige qu'un jeton valide
+  (`server.ts:394`) ; `passwordHashLeakChallenge` Q3 parle de bcrypt, alors que
+  Juice Shop stocke du MD5 sans sel (`lib/insecurity.ts:41`). Réécriture des
+  questions à décider.
 - **Navigateur** : Chrome 130 plante au démarrage (code 133, SIGTRAP) dans la
   session du 2026-11-16, avec ou sans bac à sable ; cause non établie. Les
   voies purement UI ne sont pas rejouées tant que ce point reste ouvert.

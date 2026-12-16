@@ -30,6 +30,16 @@ quiz:
       email='" + req.body.email + "'". The injected single quote
       escapes the string and the rest of the payload becomes executed
       SQL code.
+    option_feedback_fr:
+      - "Faux : HTTPS protege le transport ; la requete est construite pareil cote serveur."
+      - "Juste : la saisie est collee dans le texte SQL, donc une apostrophe change la structure de la requete."
+      - "Faux : le hachage ne joue aucun role dans l'injection. Pour info, Juice Shop stocke du MD5 sans sel (lib/insecurity.ts:41)."
+      - "Faux : un captcha freine l'automatisation, il ne change pas la facon dont la requete est construite."
+    option_feedback_en:
+      - "Wrong: HTTPS protects the transfer; the query is built the same way on the server."
+      - "Right: the input is pasted into the SQL text, so a quote changes the query structure."
+      - "Wrong: hashing plays no role in the injection. For the record, Juice Shop stores unsalted MD5 (lib/insecurity.ts:41)."
+      - "Wrong: a captcha slows automation; it does not change how the query is built."
 
   Q2:
     type: multiple_choice
@@ -59,6 +69,16 @@ quiz:
       Parameterized queries guarantee by construction that data cannot
       become code. Blacklisting and escaping are fragile, a WAF is
       defense-in-depth but not the fundamental prevention.
+    option_feedback_fr:
+      - "Faux : une liste noire oublie toujours une variante (encodage, autre syntaxe)."
+      - "Juste : la donnee voyage a part du code SQL et ne peut pas en modifier la structure."
+      - "Faux : un WAF est une couche de defense en profondeur, il ne corrige pas la requete vulnerable."
+      - "Faux : l'echappement depend du contexte et du jeu de caracteres ; il reste fragile."
+    option_feedback_en:
+      - "Wrong: a blacklist always misses a variant (encoding, other syntax)."
+      - "Right: the data travels apart from the SQL code and cannot change its structure."
+      - "Wrong: a WAF is a defense-in-depth layer; it does not fix the vulnerable query."
+      - "Wrong: escaping depends on context and character set; it remains fragile."
 
   Q3:
     type: multiple_choice
@@ -89,3 +109,13 @@ quiz:
       AND password = '...' disappears. The remaining WHERE clause is
       ' OR true which is always true: SELECT returns the first user
       (often admin by initial insertion).
+    option_feedback_fr:
+      - "Faux : SQL ne reconnait pas un mot magique ; true est simplement une condition toujours vraie."
+      - "Juste : le commentaire supprime la verification du mot de passe et OR true rend la clause toujours vraie."
+      - "Faux : l'apostrophe ferme la chaine dans la requete, elle n'agit pas sur la connexion a la base."
+      - "Faux : le moteur SQL ne remplace jamais true par une valeur de l'application."
+    option_feedback_en:
+      - "Wrong: SQL recognises no magic word; true is simply an always-true condition."
+      - "Right: the comment removes the password check and OR true makes the clause always true."
+      - "Wrong: the quote closes the string in the query; it does not act on the database connection."
+      - "Wrong: the SQL engine never replaces true with an application value."

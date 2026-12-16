@@ -28,6 +28,16 @@ quiz:
       Different from Reflected (goes through the server) and Stored
       (persists in DB). The server never sees the payload in pure DOM
       XSS.
+    option_feedback_fr:
+      - "Faux : c'est la definition du XSS stocke (persistant), pas du DOM XSS."
+      - "Juste : le script lit la saisie et l'injecte dans la page sans que le serveur ne voie le payload."
+      - "Faux : il ne s'agit pas d'un bug du navigateur mais du code de l'application qui insere la saisie."
+      - "Faux : toute application qui insere une saisie dans le DOM peut etre touchee, avec ou sans Angular."
+    option_feedback_en:
+      - "Wrong: that is the definition of stored (persistent) XSS, not DOM XSS."
+      - "Right: the script reads the input and injects it into the page without the server seeing the payload."
+      - "Wrong: it is not a browser bug but application code inserting the input."
+      - "Wrong: any application that inserts input into the DOM can be affected, with or without Angular."
 
   Q2:
     type: multiple_choice
@@ -58,6 +68,16 @@ quiz:
       bypassSecurityTrustHtml explicitly tells Angular "trust this
       HTML, do not escape it". It is designed for trusted static
       content, never for user input.
+    option_feedback_fr:
+      - "Faux : appendChild manipule des noeuds ; il ne desactive pas la sanitisation d'Angular."
+      - "Juste : cette methode demande a Angular de ne plus nettoyer le HTML ; sur une saisie utilisateur, c'est le XSS."
+      - "Faux : detectChanges relance l'affichage, sans effet sur l'echappement."
+      - "Faux : le type de reponse HTTP ne change pas la facon dont le contenu est insere dans la page."
+    option_feedback_en:
+      - "Wrong: appendChild manipulates nodes; it does not disable Angular sanitization."
+      - "Right: this method tells Angular to stop cleaning the HTML; on user input, that is the XSS."
+      - "Wrong: detectChanges refreshes rendering, with no effect on escaping."
+      - "Wrong: the HTTP response type does not change how content is inserted into the page."
 
   Q3:
     type: multiple_choice
@@ -90,3 +110,13 @@ quiz:
       unauthorized inline scripts. Trusted Types forces dangerous DOM
       APIs to receive typed objects, blocking vulnerable sinks. The
       other headers protect against clickjacking, MITM, MIME sniffing.
+    option_feedback_fr:
+      - "Faux : X-Frame-Options empeche d'encadrer la page (clickjacking), pas l'execution d'un script injecte."
+      - "Juste : la politique refuse les scripts non autorises et Trusted Types bloque les insertions DOM dangereuses."
+      - "Faux : HSTS impose HTTPS ; il ne regarde pas les scripts executes."
+      - "Faux : nosniff empeche l'interpretation d'un fichier sous un autre type, pas un script injecte dans la page."
+    option_feedback_en:
+      - "Wrong: X-Frame-Options prevents framing the page (clickjacking), not running an injected script."
+      - "Right: the policy refuses unauthorised scripts and Trusted Types blocks dangerous DOM insertions."
+      - "Wrong: HSTS enforces HTTPS; it does not look at the scripts that run."
+      - "Wrong: nosniff prevents reading a file as another type, not a script injected into the page."

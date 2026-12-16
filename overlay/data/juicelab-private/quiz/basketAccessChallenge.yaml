@@ -27,6 +27,16 @@ quiz:
       IDOR = missing authorization check, not a missing hidden URL. A
       sequential id is not the problem: the issue is the missing
       "does this object belong to the current user?" check.
+    option_feedback_fr:
+      - "Faux : une URL devinable n'est qu'un moyen de trouver l'objet ; la faille est l'absence de controle."
+      - "Juste : l'objet est servi sans verifier qu'il appartient au demandeur."
+      - "Faux : l'IDOR touche tout type de stockage ; Juice Shop utilise ici SQLite."
+      - "Faux : aucune syntaxe SQL n'est injectee ; la requete est legitime mais l'autorisation manque."
+    option_feedback_en:
+      - "Wrong: a guessable URL is only a way to find the object; the flaw is the missing check."
+      - "Right: the object is served without checking that it belongs to the requester."
+      - "Wrong: IDOR affects any kind of storage; Juice Shop uses SQLite here."
+      - "Wrong: no SQL syntax is injected; the query is legitimate but authorization is missing."
 
   Q2:
     type: multiple_choice
@@ -57,6 +67,16 @@ quiz:
       so the user cannot request another's resource by construction.
       UUIDs, encryption, and cookies are slowdowns, not structural
       defenses.
+    option_feedback_fr:
+      - "Faux : un identifiant difficile a deviner ralentit l'enumeration mais n'empeche pas l'acces a un id connu."
+      - "Juste : le serveur deduit le panier du jeton, l'utilisateur ne peut donc pas en designer un autre."
+      - "Faux : l'id chiffre reste rejouable s'il fuit ; le serveur ne controle toujours pas le proprietaire."
+      - "Faux : Juice Shop range le bid en sessionStorage, mais le deplacer ne change rien : le serveur accepte n'importe quel id."
+    option_feedback_en:
+      - "Wrong: a hard-to-guess id slows enumeration but does not block access to a known id."
+      - "Right: the server derives the basket from the token, so the user cannot point at another one."
+      - "Wrong: an encrypted id can still be replayed if it leaks; the server still does not check the owner."
+      - "Wrong: Juice Shop keeps the bid in sessionStorage, but moving it changes nothing: the server accepts any id."
 
   Q3:
     type: multiple_choice
@@ -87,3 +107,13 @@ quiz:
       Format validation does not help, rate limiting slows but does
       not prevent, audit logging enables after-the-fact detection
       but not prevention.
+    option_feedback_fr:
+      - "Faux : un id bien forme peut tres bien designer le panier d'un autre utilisateur."
+      - "Juste : c'est le controle qui manque a Juice Shop, qui lit le panier par son seul id (routes/basket.ts:19)."
+      - "Faux : la limite de debit ralentit l'enumeration mais laisse passer chaque acces illegitime."
+      - "Faux : le journal aide a detecter apres coup, il ne bloque pas la lecture."
+    option_feedback_en:
+      - "Wrong: a well-formed id can perfectly well point at another user's basket."
+      - "Right: this is the check Juice Shop lacks; it reads the basket by id alone (routes/basket.ts:19)."
+      - "Wrong: rate limiting slows enumeration but lets every illegitimate access through."
+      - "Wrong: the log helps detect afterwards; it does not block the read."

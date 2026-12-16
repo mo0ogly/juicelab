@@ -35,6 +35,16 @@ quiz:
       doesn't matter — everything transits in cleartext in the
       HTTP body, manipulable via F12 or Burp. Canonical defense:
       derive identity from the verified JWT.
+    option_feedback_fr:
+      - "Faux : le support des navigateurs n'est pas en cause ; le champ cache est bien envoye."
+      - "Juste : le champ cache userId (contact.component.html:13) se modifie comme un autre, et le serveur le prenait tel quel."
+      - "Faux : le champ cache part dans le meme corps de requete que les autres, chiffre ou non de la meme facon."
+      - "Faux : un WAF ne voit rien d'anormal a un champ cache ; il ne protege pas de cette faille."
+    option_feedback_en:
+      - "Wrong: browser support is not at stake; the hidden field is sent."
+      - "Right: the hidden userId field (contact.component.html:13) can be changed like any other, and the server took it as is."
+      - "Wrong: the hidden field travels in the same request body as the others, encrypted or not in the same way."
+      - "Wrong: a WAF sees nothing abnormal in a hidden field; it does not protect from this flaw."
 
   Q2:
     type: multiple_choice
@@ -68,6 +78,16 @@ quiz:
       server last to overwrite any maliciously injected userId.
       Modern auth frameworks (Spring Security, NestJS) automate
       this via decorators (@AuthUser).
+    option_feedback_fr:
+      - "Faux : copier tout le corps laisse l'attaquant fixer UserId ; Juice Shop resout le defi quand il differe du jeton (routes/verify.ts:34)."
+      - "Juste : le serveur ecrase toute valeur client par l'identite du jeton verifie."
+      - "Faux : une valeur chiffree cote client reste choisie par le client."
+      - "Faux : le verbe HTTP ne change pas qui decide de l'auteur."
+    option_feedback_en:
+      - "Wrong: copying the whole body lets the attacker set UserId; Juice Shop solves the challenge when it differs from the token (routes/verify.ts:34)."
+      - "Right: the server overwrites any client value with the verified token's identity."
+      - "Wrong: a value encrypted on the client is still chosen by the client."
+      - "Wrong: the HTTP verb does not change who decides the author."
 
   Q3:
     type: multiple_choice
@@ -102,3 +122,13 @@ quiz:
       filterChain) is the structural "default deny" application.
       A business-logic check can be forgotten on a new handler;
       a middleware applies automatically.
+    option_feedback_fr:
+      - "Faux : des triggers ignorent qui appelle et a quel titre ; ce n'est pas la ou se decide l'autorisation."
+      - "Juste pour le socle : un controle commun applique a chaque requete. Il ne dispense pas des regles par objet cote serveur, comme ici l'auteur d'un avis."
+      - "Faux : un guard Angular s'execute chez le client et se contourne."
+      - "Faux : un filtrage par IP ne sait pas quel utilisateur agit ni sur quel objet."
+    option_feedback_en:
+      - "Wrong: triggers ignore who calls and in what capacity; authorization is not decided there."
+      - "Right for the base layer: a common check applied to every request. It does not replace per-object server-side rules, such as a feedback's author here."
+      - "Wrong: an Angular guard runs on the client and can be bypassed."
+      - "Wrong: IP filtering does not know which user acts or on which object."

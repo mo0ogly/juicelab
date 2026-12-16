@@ -29,6 +29,16 @@ quiz:
       Authentication = who. Authorization = what. The JWT confirms
       one, but the server must check role/permissions independently
       on every request to a sensitive resource.
+    option_feedback_fr:
+      - "Faux : la duree de vie du jeton n'est pas la question ; un jeton valide n'accorde pas pour autant un role."
+      - "Juste : le jeton dit qui tu es ; le serveur doit encore verifier ce que ce role a le droit de faire."
+      - "Faux : les deux jetons ont la meme forme ; c'est le role qu'ils contiennent qui differe."
+      - "Faux : la double authentification renforce l'identification, elle ne remplace pas le controle du role."
+    option_feedback_en:
+      - "Wrong: token lifetime is not the point; a valid token does not grant a role by itself."
+      - "Right: the token says who you are; the server must still check what that role may do."
+      - "Wrong: both tokens have the same form; the role they carry is what differs."
+      - "Wrong: two-factor authentication strengthens identification; it does not replace the role check."
 
   Q2:
     type: multiple_choice
@@ -61,6 +71,16 @@ quiz:
       curl or Postman from hitting admin APIs directly. The defense is
       server-side: an authorization middleware that checks the role on
       every admin endpoint.
+    option_feedback_fr:
+      - "Faux : pas besoin d'extension ; la protection cote client peut etre contournee de bien des facons."
+      - "Juste : AdminGuard (app.guard.ts) ne s'execute que dans le navigateur ; le serveur doit verifier le role lui-meme."
+      - "Faux : l'algorithme de signature n'est pas en cause ; le controle n'est simplement pas fait cote serveur."
+      - "Faux : le chargement differe des modules n'empeche pas les guards de fonctionner."
+    option_feedback_en:
+      - "Wrong: no extension is needed; client-side protection can be bypassed in many ways."
+      - "Right: AdminGuard (app.guard.ts) only runs in the browser; the server must check the role itself."
+      - "Wrong: the signature algorithm is not at stake; the check is simply not done on the server."
+      - "Wrong: lazy loading does not stop guards from working."
 
   Q3:
     type: multiple_choice
@@ -91,3 +111,13 @@ quiz:
       A router-prefix middleware applies automatically to any new
       endpoint under /api/admin/*. This is structural default deny,
       not relying on developer discipline.
+    option_feedback_fr:
+      - "Faux : une checklist depend de la discipline humaine et finit par etre oubliee."
+      - "Juste : tout nouvel endpoint sous le prefixe herite du controle sans action du developpeur."
+      - "Faux : un test ne couvre que les endpoints qu'on a pense a ecrire ; il ne protege pas le suivant."
+      - "Faux : un nom ne protege rien ; il faut un controle qui s'execute."
+    option_feedback_en:
+      - "Wrong: a checklist relies on human discipline and ends up forgotten."
+      - "Right: every new endpoint under the prefix inherits the check with no developer action."
+      - "Wrong: a test only covers the endpoints someone thought to write; it does not protect the next one."
+      - "Wrong: a name protects nothing; an executed check is needed."

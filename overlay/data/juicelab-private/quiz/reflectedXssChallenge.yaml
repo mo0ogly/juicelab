@@ -30,6 +30,16 @@ quiz:
       The malicious URL can be sent by email/Slack/SMS to a targeted
       victim. DOM XSS requires the victim to type into a field or
       interact with a local object: impossible to weaponize remotely.
+    option_feedback_fr:
+      - "Faux : les outils detectent les deux ; la difference tient a la facon d'atteindre la victime."
+      - "Juste : un simple lien suffit pour declencher l'attaque chez une personne choisie."
+      - "Faux : le payload passe par le serveur, il peut donc apparaitre dans ses journaux."
+      - "Faux : une CSP stricte bloque aussi le XSS reflechi ; il n'est pas plus resistant."
+    option_feedback_en:
+      - "Wrong: tools detect both; the difference lies in how the victim is reached."
+      - "Right: a simple link is enough to trigger the attack on a chosen person."
+      - "Wrong: the payload goes through the server, so it can appear in its logs."
+      - "Wrong: a strict CSP also blocks reflected XSS; it is not more resistant."
 
   Q2:
     type: multiple_choice
@@ -62,6 +72,16 @@ quiz:
       the router level. The XSS payload does not even reach the
       rendering. Length does not help, auth does not block an
       authenticated user, base64 just moves the problem.
+    option_feedback_fr:
+      - "Faux : Juice Shop tronque deja id a 60 caracteres (routes/trackOrder.ts:15) et le payload du defi tient dedans."
+      - "Juste : c'est ce que fait Juice Shop quand le defi est desactive : id est reduit a [\\w-] (routes/trackOrder.ts:15)."
+      - "Faux : une victime connectee qui clique sur le lien declenche quand meme l'attaque."
+      - "Faux : le parametre est decode puis affiche ; l'encodage deplace le probleme sans le resoudre."
+    option_feedback_en:
+      - "Wrong: Juice Shop already truncates id to 60 characters (routes/trackOrder.ts:15) and the challenge payload fits."
+      - "Right: this is what Juice Shop does when the challenge is disabled: id is reduced to [\\w-] (routes/trackOrder.ts:15)."
+      - "Wrong: a logged-in victim who clicks the link still triggers the attack."
+      - "Wrong: the parameter is decoded then displayed; encoding moves the problem without solving it."
 
   Q3:
     type: multiple_choice
@@ -92,3 +112,13 @@ quiz:
       so an XSS payload cannot read it to exfiltrate. Essential
       defense (with Secure and SameSite). Path/Domain/Max-Age do not
       protect against theft via XSS.
+    option_feedback_fr:
+      - "Faux : Path limite les URL qui recoivent le cookie, pas sa lecture par un script."
+      - "Juste : un cookie HttpOnly n'apparait pas dans document.cookie ; le script injecte ne peut pas le lire."
+      - "Faux : Domain elargit ou restreint les sites destinataires, sans effet sur la lecture par JavaScript."
+      - "Faux : la duree de vie ne protege pas le cookie pendant qu'il est valide."
+    option_feedback_en:
+      - "Wrong: Path limits which URLs receive the cookie, not its reading by a script."
+      - "Right: an HttpOnly cookie does not appear in document.cookie; the injected script cannot read it."
+      - "Wrong: Domain widens or narrows the receiving sites, with no effect on reading by JavaScript."
+      - "Wrong: the lifetime does not protect the cookie while it is valid."

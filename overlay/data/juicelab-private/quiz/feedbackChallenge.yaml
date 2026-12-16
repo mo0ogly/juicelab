@@ -30,6 +30,16 @@ quiz:
       Typical of real pentests: isolated vulns are often tolerable,
       their composition is catastrophic. Here, SQLi to escalate to
       admin, then BAC to abuse the admin deletion endpoint.
+    option_feedback_fr:
+      - "Faux : une injection seule ne supprime rien ici ; il faut ensuite appeler la suppression."
+      - "Chemin courant, via le bouton de suppression de la page d'administration. Mais le serveur n'exige qu'un jeton valide sur DELETE /api/Feedbacks/:id (server.ts:394) : un compte ordinaire suffit en appelant l'API, c'est le controle d'acces defaillant."
+      - "Faux : aucune de ces failles n'intervient dans la suppression des avis."
+      - "Faux : le defi est resolu quand il ne reste aucun avis 5 etoiles en base (routes/verify.ts:235), pas par un plantage."
+    option_feedback_en:
+      - "Wrong: an injection alone deletes nothing here; the deletion must then be called."
+      - "Common path, through the delete button of the administration page. But the server only requires a valid token on DELETE /api/Feedbacks/:id (server.ts:394): an ordinary account is enough by calling the API, which is the broken access control."
+      - "Wrong: none of these flaws is involved in deleting feedback."
+      - "Wrong: the challenge is solved when no 5-star feedback remains in the database (routes/verify.ts:235), not by a crash."
 
   Q2:
     type: multiple_choice
@@ -60,6 +70,16 @@ quiz:
       Soft delete + audit log enables restoration AND after-the-fact
       abuse detection. This is the most important measure because it
       turns a definitive loss into a reversible auditable event.
+    option_feedback_fr:
+      - "Faux : une confirmation gene l'utilisateur legitime mais pas un attaquant qui appelle l'API."
+      - "Juste : la suppression devient reversible et chaque action laisse une trace exploitable."
+      - "Faux : limiter le debit ralentit mais n'empeche pas une suppression ciblee."
+      - "Faux : le chiffrement au repos protege contre le vol du disque, pas contre une suppression via l'application."
+    option_feedback_en:
+      - "Wrong: a confirmation bothers the legitimate user but not an attacker calling the API."
+      - "Right: deletion becomes reversible and each action leaves a usable trace."
+      - "Wrong: rate limiting slows down but does not prevent a targeted deletion."
+      - "Wrong: encryption at rest protects against disk theft, not against deletion through the application."
 
   Q3:
     type: multiple_choice
@@ -88,3 +108,13 @@ quiz:
       Three concrete indicators: audit log (trace), SIEM (real-time
       alert on abnormal DELETE volume), anomaly detection (sharp drop
       in the count of feedbacks with rating=5).
+    option_feedback_fr:
+      - "Faux : rejouer les sessions a la main ne passe pas a l'echelle et suppose des traces deja collectees."
+      - "Juste : trace des suppressions, alerte sur un volume anormal et suivi du nombre d'avis se completent."
+      - "Faux : un scan reseau ne revele pas qu'une ligne a ete supprimee."
+      - "Faux : forcer une reconnexion coupe des sessions mais ne detecte rien."
+    option_feedback_en:
+      - "Wrong: replaying sessions by hand does not scale and assumes traces were already collected."
+      - "Right: deletion traces, an alert on abnormal volume and tracking the feedback count complement each other."
+      - "Wrong: a network scan does not reveal that a row was deleted."
+      - "Wrong: forcing a new login cuts sessions but detects nothing."

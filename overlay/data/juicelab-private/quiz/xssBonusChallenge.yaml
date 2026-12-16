@@ -31,6 +31,16 @@ quiz:
       An XSS primitive = full control of the victim's browser on the
       vulnerable origin. Session theft, actions on their behalf, data
       exfiltration. All other effects are cosmetic.
+    option_feedback_fr:
+      - "Faux : effet cosmetique, sans gain pour l'attaquant."
+      - "Juste : le script agit avec les droits de la victime sur l'origine vulnerable."
+      - "Faux : un telechargement force reste mineur a cote d'actions authentifiees."
+      - "Faux : gene pour l'utilisateur, mais sans acces a ses donnees ni a son compte."
+    option_feedback_en:
+      - "Wrong: a cosmetic effect with no gain for the attacker."
+      - "Right: the script acts with the victim's rights on the vulnerable origin."
+      - "Wrong: a forced download is minor compared with authenticated actions."
+      - "Wrong: annoying for the user, but without access to their data or account."
 
   Q2:
     type: multiple_choice
@@ -61,6 +71,16 @@ quiz:
       frame-src controls iframes. default-src is a fallback but not
       the specific directive. script-src and img-src do not cover
       iframes.
+    option_feedback_fr:
+      - "Partiel : default-src sert de repli aux iframes si frame-src (et child-src) sont absents, mais ce n'est pas la directive specifique demandee."
+      - "Faux : 'unsafe-inline' autorise des scripts en ligne ; il affaiblit la politique et ne concerne pas les iframes."
+      - "Juste : frame-src fixe les origines autorisees pour les iframes ; le lecteur SoundCloud serait refuse."
+      - "Faux : img-src ne concerne que les images."
+    option_feedback_en:
+      - "Partial: default-src is the fallback for iframes when frame-src (and child-src) are absent, but it is not the specific directive asked for."
+      - "Wrong: 'unsafe-inline' allows inline scripts; it weakens the policy and does not concern iframes."
+      - "Right: frame-src sets the allowed origins for iframes; the SoundCloud player would be refused."
+      - "Wrong: img-src only concerns images."
 
   Q3:
     type: multiple_choice
@@ -91,3 +111,13 @@ quiz:
       sandbox restricts the iframe content capabilities: no scripts,
       no same-origin, no top-navigation by default. The other
       attributes concern loading, referrer, or fullscreen.
+    option_feedback_fr:
+      - "Faux : loading='lazy' retarde le chargement sans restreindre le contenu."
+      - "Juste : sandbox retire des capacites au contenu encadre. Attention : allow-scripts avec allow-same-origin sur un contenu de meme origine lui permet de retirer le sandbox ; n'accorde que le necessaire."
+      - "Faux : referrerpolicy controle l'en-tete Referer envoye, pas ce que le contenu peut faire."
+      - "Faux : desactiver le plein ecran ne limite ni les scripts ni la navigation."
+    option_feedback_en:
+      - "Wrong: loading='lazy' delays loading without restricting the content."
+      - "Right: sandbox removes capabilities from the framed content. Caution: allow-scripts together with allow-same-origin on same-origin content lets it remove the sandbox; grant only what is needed."
+      - "Wrong: referrerpolicy controls the Referer header sent, not what the content can do."
+      - "Wrong: disabling fullscreen limits neither scripts nor navigation."
