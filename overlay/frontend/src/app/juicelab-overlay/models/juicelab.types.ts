@@ -169,9 +169,19 @@ export interface HintResponse {
 }
 
 /** Quiz scoring response from /api/juicelab/quiz/score (phase B). */
+/** Post-scoring feedback for one question, in the requested language :
+ *  the pack explanation and the comment on the chosen option (optional
+ *  option_feedback_* field). Null when the pack has no such text. */
+export interface QuizFeedback {
+  explanation: string | null
+  option: string | null
+}
+
 export interface QuizScoreResponse {
   score: number
   by_question: { Q1: number, Q2: number, Q3: number }
+  /** Absent from servers older than 2026-12-16. */
+  feedback?: { Q1: QuizFeedback, Q2: QuizFeedback, Q3: QuizFeedback }
 }
 
 /** Walkthrough response from /api/juicelab/walkthrough (phase B). */

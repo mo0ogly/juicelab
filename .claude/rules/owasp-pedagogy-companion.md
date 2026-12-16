@@ -131,6 +131,12 @@ quiz:
 
 Trois questions par challenge. `correct` est un index 0-based.
 
+Champs optionnels (depuis 2026-12-16) : `option_feedback_fr` / `option_feedback_en`,
+un commentaire par option, dans le même ordre et de même longueur que `options_*`
+(sinon ignorés). La route `scoreQuiz` renvoie, après correction seulement,
+l'explication de la question et le commentaire de l'option choisie ; `getQuiz`
+ne les envoie jamais avant.
+
 ## Procédure standard par challenge
 
 ```

@@ -22,7 +22,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop'
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
 import { catchError, of, switchMap } from 'rxjs'
 
-import { type QuizPackPublic, type QuizScoreResponse } from '../models/juicelab.types'
+import { type QuizFeedback, type QuizPackPublic, type QuizScoreResponse } from '../models/juicelab.types'
 import { JuicelabAuthService } from '../services/juicelab-auth.service'
 import { JuicelabPackService } from '../services/juicelab-pack.service'
 import { JuicelabStateService } from '../services/juicelab-state.service'
@@ -76,6 +76,11 @@ import { JuicelabSyncService } from '../services/juicelab-sync.service'
               ></textarea>
             </mat-form-field>
           </ng-template>
+
+          <div *ngIf="feedbackFor(key) as fb" class="feedback">
+            <p *ngIf="fb.option" class="fb-option"><mat-icon>chat_bubble_outline</mat-icon><span>{{ fb.option }}</span></p>
+            <p *ngIf="fb.explanation" class="fb-explanation"><mat-icon>lightbulb</mat-icon><span>{{ fb.explanation }}</span></p>
+          </div>
         </div>
 
         <div *ngIf="lastScore() !== null" class="result">
@@ -104,6 +109,9 @@ import { JuicelabSyncService } from '../services/juicelab-sync.service'
     .quiz-form { max-width: 720px; margin: 16px 0; color: inherit; }
     .question-block { margin-bottom: 20px; }
     .q-text { font-weight: 600; margin-bottom: 8px; }
+    .feedback { margin: 8px 0 0; font-size: 13px; opacity: 0.9; }
+    .feedback p { display: flex; gap: 6px; align-items: flex-start; margin: 4px 0; white-space: pre-line; }
+    .feedback mat-icon { font-size: 16px; width: 16px; height: 16px; flex: none; }
     .options { display: flex; flex-direction: column; gap: 6px; }
     .result { padding: 12px; background: rgba(76, 175, 80, 0.18); border-radius: 4px; }
     .by-q { font-size: 12px; opacity: 0.65; margin-left: 8px; }
@@ -126,6 +134,8 @@ export class QuizFormComponent {
   answerQ3: string | number | null = ''
   readonly lastScore = signal<number | null>(null)
   readonly byQ = signal<QuizScoreResponse['by_question'] | null>(null)
+  /** Feedback of the last submission ; null before any submission. */
+  readonly feedback = signal<QuizScoreResponse['feedback'] | null>(null)
   readonly submitting = signal(false)
   readonly error = signal<string | null>(null)
 
@@ -155,6 +165,13 @@ export class QuizFormComponent {
     if (key === 'Q1') return this.answerQ1
     if (key === 'Q2') return this.answerQ2
     return this.answerQ3
+  }
+
+  /** Feedback of the last submission for one question, or null when there
+   *  is none to show (no submission yet, older server, empty texts). */
+  feedbackFor(key: 'Q1' | 'Q2' | 'Q3'): QuizFeedback | null {
+    const fb = this.feedback()?.[key]
+    return fb && (fb.option || fb.explanation) ? fb : null
   }
 
   setAnswer(key: 'Q1' | 'Q2' | 'Q3', value: string | number | null): void {
@@ -191,6 +208,7 @@ export class QuizFormComponent {
         this.submitting.set(false)
         this.lastScore.set(resp.score)
         this.byQ.set(resp.by_question)
+        this.feedback.set(resp.feedback ?? null)
 
         this.stateSvc.saveQuiz(
           this.challengeKey(),

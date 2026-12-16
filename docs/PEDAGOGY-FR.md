@@ -29,7 +29,11 @@ révision ne modifie ni leurs procédures techniques ni les walkthroughs.
 
 Après le défi, le journal demande une observation accompagnée de sa preuve et
 d’une limite, une explication, une protection justifiée et un transfert défensif
-vers une application fictive différente. Le QCM fournit un score automatique ;
+vers une application fictive différente. Après envoi du QCM, chaque question affiche son explication (`explanation_*`
+du pack) et, si le pack le prévoit, le commentaire de l’option choisie
+(`option_feedback_*`). Ces textes ne sont transmis qu’après correction ; ils
+facilitent un nouvel essai, que l’analyse d’items du dashboard ignore (premier
+essai seulement). Le QCM fournit un score automatique ;
 il ne suffit pas à démontrer la capacité d’analyse ou de création. Le professeur
 évalue le raisonnement avec la [grille dédiée](TEACHER-GUIDE-FR.md).
 

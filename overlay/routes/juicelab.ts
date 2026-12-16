@@ -54,6 +54,11 @@ interface QuizQuestion {
   options_fr?: string[]
   options_en?: string[]
   correct?: number
+  explanation_fr?: string
+  explanation_en?: string
+  /** Optional, one entry per option : why that option is right or wrong. */
+  option_feedback_fr?: string[]
+  option_feedback_en?: string[]
 }
 
 interface QuizPack {
@@ -196,9 +201,34 @@ export function scoreQuiz () {
     const Q2 = scoreOne(pack.quiz.Q2, answers.Q2)
     const Q3 = scoreOne(pack.quiz.Q3, answers.Q3)
 
+    // Sent only after scoring (getQuiz strips these fields) : the question
+    // explanation and, when the pack provides option_feedback_*, the comment
+    // on the option the student chose. Missing or malformed fields give null.
+    const feedbackOne = (q: QuizQuestion, ans: unknown) => {
+      const explanation = lang === 'fr' ? q.explanation_fr : q.explanation_en
+      const perOption = lang === 'fr' ? q.option_feedback_fr : q.option_feedback_en
+      const options = lang === 'fr' ? q.options_fr : q.options_en
+      // One comment per option, aligned with the options : a shorter or longer
+      // array is ignored rather than risk showing the comment of another option.
+      const aligned = Array.isArray(perOption) && Array.isArray(options) && perOption.length === options.length
+      const chosen = q.type === 'multiple_choice' && aligned &&
+        typeof ans === 'number' && Number.isInteger(ans) && ans >= 0 && ans < perOption.length
+        ? perOption[ans]
+        : null
+      return {
+        explanation: typeof explanation === 'string' && explanation.trim() ? explanation : null,
+        option: typeof chosen === 'string' && chosen.trim() ? chosen : null
+      }
+    }
+
     return res.json({
       score: Math.round((Q1 + Q2 + Q3) / 3),
-      by_question: { Q1, Q2, Q3 }
+      by_question: { Q1, Q2, Q3 },
+      feedback: {
+        Q1: feedbackOne(pack.quiz.Q1, answers.Q1),
+        Q2: feedbackOne(pack.quiz.Q2, answers.Q2),
+        Q3: feedbackOne(pack.quiz.Q3, answers.Q3)
+      }
     })
   }
 }

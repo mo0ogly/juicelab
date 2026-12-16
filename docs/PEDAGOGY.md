@@ -29,7 +29,11 @@ walkthrough contents are unchanged by this revision.
 
 The post-challenge journal asks for an observation, evidence and a limit, an
 explanation, a justified protection and defensive transfer to a different
-fictional application. A multiple-choice quiz gives an automatic score, but does
+fictional application. After submission, each quiz question shows its explanation
+(`explanation_*` in the pack) and, when the pack provides it, the comment on the
+chosen option (`option_feedback_*`). These texts are sent only after scoring; they
+make a new attempt easier, which the dashboard item analysis ignores (first attempt
+only). A multiple-choice quiz gives an automatic score, but does
 not establish analysis or creation skills. Teachers assess reasoning with the
 [separate rubric](TEACHER-GUIDE.md).
 
