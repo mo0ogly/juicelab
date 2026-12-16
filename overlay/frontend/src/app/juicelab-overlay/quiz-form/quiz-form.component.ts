@@ -179,7 +179,7 @@ export class QuizFormComponent {
     this.submitting.set(true)
 
     const q1Out = this.answerQ1
-    const q2Out = typeof this.answerQ2 === 'number' ? this.answerQ2 : null
+    const q2Out = this.answerQ2
     const q3Out = this.answerQ3
 
     this.packSvc.scoreQuiz(this.challengeKey(), this.language(), {
@@ -194,7 +194,7 @@ export class QuizFormComponent {
 
         this.stateSvc.saveQuiz(
           this.challengeKey(),
-          { Q1: String(q1Out), Q2: q2Out, Q3: String(q3Out) },
+          { Q1: q1Out, Q2: q2Out, Q3: q3Out },
           resp.score,
         )
         const s = this.stateSvc.state()

@@ -184,9 +184,9 @@ export class JuicelabCoachDialogComponent {
       // submitted (which sets a non-zero or explicitly 0 score after submit).
       // Distinguish via lastScore semantics — for now use word_count of
       // answers : if Q1/Q3 are non-empty OR Q2 is set, we assume submitted.
-      const answered = (typeof q.Q1 === 'string' && q.Q1.length > 0)
-        || q.Q2 !== null
-        || (typeof q.Q3 === 'string' && q.Q3.length > 0)
+      const given = (a: unknown): boolean =>
+        typeof a === 'number' || (typeof a === 'string' && a.length > 0)
+      const answered = given(q.Q1) || given(q.Q2) || given(q.Q3)
       return answered ? q.score : null
     }
     return q.score

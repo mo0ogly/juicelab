@@ -12,6 +12,7 @@ import {
   type HintLevel,
   type Lang,
   type LocalState,
+  type QuizAnswer,
   SCORE_INITIAL,
 } from '../models/juicelab.types'
 
@@ -122,7 +123,7 @@ export class JuicelabStateService {
   /** Save quiz answers and resulting score. */
   saveQuiz(
     challengeKey: string,
-    answers: { Q1: string; Q2: number | null; Q3: string },
+    answers: { Q1: QuizAnswer; Q2: QuizAnswer; Q3: QuizAnswer },
     quizScore: number,
   ): void {
     const current = this.state()

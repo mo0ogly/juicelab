@@ -39,6 +39,11 @@ export interface QuizQuestion {
 }
 
 /** Quiz pack for one challenge. */
+/** Answer to one quiz question : option index (0-3) for a
+ *  multiple_choice question, text for a free-text question, null when
+ *  unanswered. The server scores it (overlay/routes/juicelab.ts scoreQuiz). */
+export type QuizAnswer = string | number | null
+
 export interface QuizPack {
   challenge_key: string
   quiz: {
@@ -93,10 +98,13 @@ export interface ChallengeState {
     before_solve: string
     after_solve: string
   }
+  /** Last quiz submission. Each answer is a QuizAnswer ; states saved
+   *  before 2026-12-16 hold Q1/Q3 as text and Q2 as number | null, which
+   *  remain valid values. */
   quiz: {
-    Q1: string
-    Q2: number | null
-    Q3: string
+    Q1: QuizAnswer
+    Q2: QuizAnswer
+    Q3: QuizAnswer
     score: number
   }
   time_spent_s: number
