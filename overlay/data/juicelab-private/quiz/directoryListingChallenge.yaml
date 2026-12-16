@@ -31,6 +31,16 @@ quiz:
       The server exposes everything in the folder without distinction.
       Backups, exports, forgotten config files become discoverable.
       This violates the principle "expose only what must be exposed".
+    option_feedback_fr:
+      - "Faux : la bande passante n'est pas le risque ; le risque est ce que la liste revele."
+      - "Juste : la liste rend decouvrables des fichiers qui n'auraient jamais du etre exposes."
+      - "Faux : HTTP n'interdit pas le listing ; c'est un choix de configuration du serveur."
+      - "Faux : la lenteur n'est pas le probleme de securite ici."
+    option_feedback_en:
+      - "Wrong: bandwidth is not the risk; the risk is what the listing reveals."
+      - "Right: the listing makes files discoverable that should never have been exposed."
+      - "Wrong: HTTP does not forbid listings; it is a server configuration choice."
+      - "Wrong: slowness is not the security problem here."
 
   Q2:
     type: multiple_choice
@@ -61,6 +71,16 @@ quiz:
       express.static() alone returns 404 when a folder is requested
       without a filename. It is the serve-index middleware that adds
       directory listing, and not using it is enough.
+    option_feedback_fr:
+      - "Juste : express.static sert les fichiers sans lister le dossier ; Juice Shop ajoute serveIndex sur /ftp, d'ou la liste."
+      - "Faux : .htaccess est une configuration Apache ; un serveur Express ne la lit pas."
+      - "Faux : des noms aleatoires restent visibles dans une liste ; le listing lui-meme subsiste."
+      - "Faux : HTTPS chiffre le transport mais ne change pas ce que le serveur expose."
+    option_feedback_en:
+      - "Right: express.static serves files without listing the folder; Juice Shop adds serveIndex on /ftp, hence the listing."
+      - "Wrong: .htaccess is Apache configuration; an Express server does not read it."
+      - "Wrong: random names are still visible in a listing; the listing itself remains."
+      - "Wrong: HTTPS encrypts the transfer but does not change what the server exposes."
 
   Q3:
     type: multiple_choice
@@ -90,3 +110,13 @@ quiz:
       /backup/ can contain database dumps, exports, configs. /.git/
       contains the full repo history (with secrets that were deleted
       but remain in history). Classic recon targets.
+    option_feedback_fr:
+      - "Faux : ces pages sont publiques par nature et contiennent rarement des fichiers oublies."
+      - "Juste : sauvegardes et depot .git sont des cibles classiques, riches en donnees et en historique."
+      - "Faux : ces dossiers de ressources statiques sont attendus publics et peu sensibles."
+      - "Faux : ce sont des pages applicatives, pas des dossiers de fichiers oublies."
+    option_feedback_en:
+      - "Wrong: these pages are public by nature and rarely hold forgotten files."
+      - "Right: backups and the .git repository are classic targets, rich in data and history."
+      - "Wrong: these static asset folders are expected public and hardly sensitive."
+      - "Wrong: these are application pages, not folders of forgotten files."

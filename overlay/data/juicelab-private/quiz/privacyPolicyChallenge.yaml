@@ -29,6 +29,16 @@ quiz:
       These documents disclose subprocessors, technologies,
       jurisdictions, contacts. Everything is exploitable to map the
       stack and run targeted phishing.
+    option_feedback_fr:
+      - "Faux : la conformite de la cible n'aide pas l'attaque ; ce sont les informations publiees qui servent."
+      - "Juste : sous-traitants, technologies et contacts publies alimentent la cartographie et l'ingenierie sociale ciblee."
+      - "Faux : aucune loi n'oblige a publier ses vulnerabilites dans une politique de confidentialite."
+      - "Faux : le montant d'une amende ne sert pas la reconnaissance technique d'un attaquant."
+    option_feedback_en:
+      - "Wrong: the target's compliance does not help the attack; the published information is what helps."
+      - "Right: published processors, technologies and contacts feed mapping and targeted social engineering."
+      - "Wrong: no law requires publishing vulnerabilities in a privacy policy."
+      - "Wrong: the size of a fine does not serve an attacker's technical reconnaissance."
 
   Q2:
     type: multiple_choice
@@ -56,6 +66,16 @@ quiz:
     explanation_en: |
       GDPR article 12 requires that information be provided in a
       concise, transparent, intelligible, and easily accessible form.
+    option_feedback_fr:
+      - "Faux : l'article 6 fixe les bases legales du traitement, pas la forme de l'information."
+      - "Juste : l'article 12 exige une information concise, transparente, comprehensible et accessible."
+      - "Faux : l'article 17 traite du droit a l'effacement."
+      - "Faux : l'article 35 traite de l'analyse d'impact relative a la protection des donnees."
+    option_feedback_en:
+      - "Wrong: Article 6 sets the legal bases of processing, not the form of the information."
+      - "Right: Article 12 requires concise, transparent, intelligible and easily accessible information."
+      - "Wrong: Article 17 covers the right to erasure."
+      - "Wrong: Article 35 covers the data protection impact assessment."
 
   Q3:
     type: multiple_choice
@@ -84,3 +104,13 @@ quiz:
       Consent is valid only if the information given is accurate. An
       outdated policy means GDPR fine risk and loss of user trust,
       with no link to SEO or TLS.
+    option_feedback_fr:
+      - "Faux : un accord donne sur une information inexacte ne couvre pas les traitements reels."
+      - "Juste : l'ecart entre la realite et l'information donnee expose a une sanction et entame la confiance."
+      - "Faux : l'exactitude d'une politique n'a pas de lien avec l'indexation par un moteur de recherche."
+      - "Faux : la duree d'un certificat TLS n'a aucun lien avec le contenu de la politique."
+    option_feedback_en:
+      - "Wrong: agreement given on inaccurate information does not cover the actual processing."
+      - "Right: the gap between reality and the information given exposes to sanctions and erodes trust."
+      - "Wrong: a policy's accuracy has nothing to do with search engine indexing."
+      - "Wrong: a TLS certificate's lifetime has nothing to do with the policy's content."

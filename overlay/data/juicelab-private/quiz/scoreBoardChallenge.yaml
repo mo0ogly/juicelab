@@ -30,6 +30,16 @@ quiz:
     explanation_en: |
       The JS bundle and every SPA route ship to the browser. Only a
       server-side check (auth, role, JWT) can block access to a URL.
+    option_feedback_fr:
+      - "Faux : le navigateur peut demander toute URL tapee a la main ; le menu ne fait que proposer des liens."
+      - "Juste : tout ce qui est livre au client est lisible ; seule une verification d'autorisation cote serveur decide de l'acces."
+      - "Faux : l'indexation ne controle pas l'acces, et l'attaquant lit le bundle JS plutot qu'un moteur de recherche."
+      - "Faux : aucune regle ne transforme une page sans lien en 404 ; ici /score-board repond quand on tape son URL."
+    option_feedback_en:
+      - "Wrong: the browser can request any URL typed by hand; the menu only offers links."
+      - "Right: whatever ships to the client is readable; only a server-side authorization check decides access."
+      - "Wrong: indexing does not control access, and the attacker reads the JS bundle rather than a search engine."
+      - "Wrong: no rule turns an unlinked page into a 404; here /score-board answers when you type its URL."
 
   Q2:
     type: multiple_choice
@@ -57,6 +67,16 @@ quiz:
     explanation_en: |
       A SPA ships every route in the JS bundle to the browser. Bundle
       inspection is faster and more exhaustive than URL brute-forcing.
+    option_feedback_fr:
+      - "Faux : nmap decouvre des ports et des services reseau, pas les routes declarees dans le code d'une SPA."
+      - "Possible mais moins efficace : un dictionnaire ne trouve que les chemins qu'il contient, alors que le bundle liste toutes les routes."
+      - "Juste : la table de routage Angular est livree dans le bundle JS et se lit dans l'onglet Sources."
+      - "Hors demarche : l'exercice porte sur ce qu'un attaquant decouvre seul a partir de ce que recoit le client."
+    option_feedback_en:
+      - "Wrong: nmap finds network ports and services, not the routes declared in a SPA's code."
+      - "Possible but less effective: a wordlist only finds the paths it contains, while the bundle lists every route."
+      - "Right: the Angular routing table ships in the JS bundle and can be read in the Sources tab."
+      - "Off track: the exercise is about what an attacker finds alone from what the client receives."
 
   Q3:
     type: multiple_choice
@@ -85,3 +105,13 @@ quiz:
       Authorization middleware (RBAC, JWT guard) refuses the request
       server-side whatever route the attacker used to find the URL.
       The other options are security by obscurity.
+    option_feedback_fr:
+      - "Juste : le serveur refuse la requete sans le role requis, meme quand l'URL est connue."
+      - "Faux : gzip compresse le transport ; le navigateur decompresse et le code reste lisible."
+      - "Faux : un nom moins evident reste present dans le bundle ; c'est de la securite par obscurite."
+      - "Faux : un commentaire n'a aucun effet a l'execution et n'empeche aucune requete."
+    option_feedback_en:
+      - "Right: the server refuses the request without the required role, even when the URL is known."
+      - "Wrong: gzip compresses the transfer; the browser decompresses it and the code stays readable."
+      - "Wrong: a less obvious name is still in the bundle; that is security by obscurity."
+      - "Wrong: a comment has no effect at run time and blocks no request."
