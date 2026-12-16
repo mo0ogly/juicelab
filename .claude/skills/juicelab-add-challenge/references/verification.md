@@ -34,6 +34,15 @@ cited 19.2.1 lines, and `svgInjectionChallenge` changed target between versions.
 - Server type check: `npx --no-install tsc --noEmit -p tsconfig.json` from
   `juice-shop/` (includes `routes/juicelab.ts`).
 
+## Where outputs go
+
+Temporaries, recette outputs and evidence go to SWARM2 (decision of
+2026-12-16): `/run/media/fpizzi/SWARM2/swarm-evidence/juicelab-<date>/` and
+`/run/media/fpizzi/SWARM2/tmp/juicelab-<date>/`. Check the mount first (ext4 rw,
+UUID 569185ea-9043-4407-a987-83c4bb83ac22) and stop if it is absent; no silent
+local fallback. Keep locally only what versioned docs cite, plus an index with
+the restore command. Docker storage stays local.
+
 ## Replays on a throwaway container
 
 - `docker run -d --name <unique> -p 127.0.0.1:<port>:3000 juicelab:latest`,
