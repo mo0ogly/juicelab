@@ -1,13 +1,13 @@
-JUICELAB — KIT PILOTE V2 — 14 NOVEMBRE 2026
+JUICELAB — KIT PILOTE V2 — 14 NOVEMBRE 2026 — MIS À JOUR LE 16 DÉCEMBRE 2026 (17 DÉFIS)
 
-Deux demi-journées de quatre heures, pauses comprises ; treize défis planifiés.
+Deux demi-journées de quatre heures, pauses comprises ; dix-sept défis planifiés.
 Les horaires sont des propositions, pas une garantie de résolution par chacun.
 Le parcours produit habituel de douze heures reste distinct.
 
 POUR LE PROFESSEUR
 01_Professeur_deroule.docx : préparation, déroulé, accompagnement et corrigé A/B.
 06_Grille_avant_apres.docx : grille sur huit points et bilan apparié.
-09_JuiceLab_deux_demi_journees_v2_cours.pptx : 34 diapositives, schémas modifiables,
+09_JuiceLab_deux_demi_journees_v2_cours.pptx : 37 diapositives, schémas modifiables,
 captures réelles, deux extraits des notes S1 ISI5 et notes de présentation.
 12_Professeur_preparation_et_planches.docx : lectures, usage des planches,
 réponses à la préparation formative et limites techniques des transpositions.
@@ -19,7 +19,7 @@ conservation des travaux, clones séparés, contrôles avant/après et repli.
 11_Eleves_preparation_avec_les_cours.docx : passages précis à lire et préparation.
 Les lectures sont proposées hors des huit heures du pilote ; prévoir environ
 45 minutes de lecture et 5 minutes de réponse, à adapter au groupe.
-03_Eleves_consignes.docx : ce qu'il faut faire et rendre, suivi des treize défis.
+03_Eleves_consignes.docx : ce qu'il faut faire et rendre, suivi des dix-sept défis.
 08_Eleves_compte_rendu.docx : modèle à remplir pendant la séance.
 07_Autres_defis.docx : 105 autres défis observés et sélection progressive.
 
@@ -44,7 +44,7 @@ présent dans la sélection cour cyber/fr. Les numérotations des séries diffè
 AVANT ACCUEIL
 Renseigner dates, horaires, URL du labo et du dashboard, cohorte, pseudonymes,
 nom d'instance, lieu et échéance de remise dans le déroulé professeur.
-Pour couvrir les treize défis, préparer une instance native isolée par élève
+Pour couvrir les dix-sept défis, préparer une instance native isolée par élève
 ou binôme annoncé, et contrôler leur disponibilité réelle sur le poste cible.
 Reflected XSS porte une restriction Docker dans l'image contrôlée ; respecter
 les protections. L'état des défis est global à une instance.
@@ -57,4 +57,4 @@ sans conservation des travaux : aucune migration automatique de progression
 ou restauration exacte de base n'est annoncée. Voir le guide10.
 
 Les essais sur les postes de classe restent à faire. La recette historique
-indépendante de l'identité du défi13 reste ouverte ; ce kit ne la clôt pas.
+indépendante de l'identité du défi Forged Feedback reste ouverte ; ce kit ne la clôt pas.

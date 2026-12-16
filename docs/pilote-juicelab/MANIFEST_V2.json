@@ -1,43 +1,43 @@
 {
-  "version": "pilote-v2",
-  "slides": 34,
+  "version": "pilote-v2 mis a jour 2026-12-16 (17 defis)",
+  "slides": 37,
   "word_pages": 26,
   "acceptance": "Documentary checks; classroom deployment and learning effect not established",
   "files": {
     "Professeur/01_Professeur_deroule.docx": {
-      "sha256": "4b3bcf04d7b98d349f0922e7b8718953d22af5fa0bb01cb1288e7c0f3a7d00c3",
-      "bytes": 41905
+      "sha256": "81d4feed55119acd5ea3080bec0a82bd10e8b754f0daf5937ce37dc44b1766e0",
+      "bytes": 41950
     },
     "Eleves/02_Eleves_installation.docx": {
-      "sha256": "6efa560a708685eb7aaccb5d25c8d9ab9fb8eb74ae1006ad11c8b3206a779937",
-      "bytes": 40689
+      "sha256": "6200cac1ff009d1669fceb3eae0779eb05222331256e32f6af97885084df717f",
+      "bytes": 40690
     },
     "Eleves/03_Eleves_consignes.docx": {
-      "sha256": "1a887efe190ee7d922af04eea56ab2d525140f56c0948a6b442799e3f781162c",
-      "bytes": 39586
+      "sha256": "e9826dd66b239e1079d99b47d5af907336ca3586103e187a4af63a5d36644d4e",
+      "bytes": 39665
     },
     "Evaluations_a_distribuer/04_Evaluation_A.docx": {
-      "sha256": "3f38e896231816e2edf7d929290ed08aa393597ba6a3093d10f86e1beaab377b",
+      "sha256": "27a541c870005c22f8b0f52320611e064734c8deaed7174a0112cef632db0d53",
       "bytes": 38020
     },
     "Evaluations_a_distribuer/05_Evaluation_B.docx": {
-      "sha256": "1c6cf57ef398560ab3348509f4bf8802e87151ea634ea54789978033d332b74e",
+      "sha256": "685e37ed56afb8386775a6b108464b87915356405e7b7b5dfcf64ae040079fb6",
       "bytes": 38045
     },
     "Professeur/06_Grille_avant_apres.docx": {
-      "sha256": "b00feaea9cb1ae4b53c395cddd1388e7db8e24b1cb7c6680e11308bae4440324",
+      "sha256": "9bd1763a21ec78f05dc7899fa90cb5c585f59e10fd722312f3684025d111c6e1",
       "bytes": 39314
     },
     "Eleves/07_Autres_defis.docx": {
-      "sha256": "72e7e5999b751af58870181235af61f6a702a8234457254f027699dc2167e2bb",
-      "bytes": 40199
+      "sha256": "dfada02e5792d5f2ec94de400bd1427d2c6fc7fa0bbdac044d6e440b1bb587af",
+      "bytes": 40144
     },
     "Eleves/08_Eleves_compte_rendu.docx": {
-      "sha256": "742203e913b520275ae6a57627449203b4184f20b6f5c786dd7033159b234191",
-      "bytes": 38261
+      "sha256": "2837d473b701450b5f40b668a87784bff862cbeeea4ed979ba53e85b0dcd38f1",
+      "bytes": 38264
     },
     "Eleves/10_Eleves_mise_a_jour_et_reprise.docx": {
-      "sha256": "26754c47af0fbd327b0e534c587ccac56a2e035d5efe5673980669de55987906",
+      "sha256": "997a99b4413b16f00701a68b132c4526b5e2cde32e5fe76b80ef6c48d871ae30",
       "bytes": 41035
     },
     "Eleves/11_Eleves_preparation_avec_les_cours.docx": {
@@ -49,12 +49,12 @@
       "bytes": 39935
     },
     "Professeur/09_JuiceLab_deux_demi_journees_v2_cours.pptx": {
-      "sha256": "c4363b0dd1b0a3efcb29697cdff3989c1ec8510c713c53f3ca0fa14c53d66f64",
-      "bytes": 551640
+      "sha256": "53814bcc0bb4cff1663cfe2ae042bab6fb05e70d49e038558f5173c9b5cdb3a6",
+      "bytes": 564703
     },
     "LIRE_AVANT_DISTRIBUTION.txt": {
-      "sha256": "be2ab0cfd2cadefd35e52c06d5d65863ddcff9db99db2322565debcbfa97722b",
-      "bytes": 3669
+      "sha256": "a9f70a850db7918cebd2bef85039ce2b076dbaf777943f2e18943d371ba204eb",
+      "bytes": 3738
     },
     "REFERENCES_COURS.md": {
       "sha256": "030ea71af9f77ce938184aee142b440c9367e7027dfc70a15ffc84d9e914f63c",

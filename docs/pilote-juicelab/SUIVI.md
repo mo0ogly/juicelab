@@ -125,3 +125,27 @@ pédagogiques explicites. Aucune politique moteur, erreur ou fonction publique d
 l'application modifiée. Génération sans appel au laboratoire, erreurs propagées.
 Aucun nouveau délai global de test imposé. Pas de redéploiement produit requis
 pour ces documents. Liens d'entrée français/anglais mis à jour ; kit francophone.
+
+## Mise à jour du 16 décembre 2026 : parcours à dix-sept défis
+
+Décision de Fabrice : quatre défis ajoutés au parcours (Exposed Metrics,
+Outdated Allowlist, Password Strength, Admin Registration), répartis dans les
+groupes et comptés dans le diplôme. Le kit suit l'ordre du catalogue : défis 1
+à 9 en première demi-journée, 10 à 17 en seconde. Le minutage est une
+proposition ajustable : blocs courts pour les défis 6-7 et 12, temps de
+journaux et de bilan réduits pour tenir les deux blocs de quatre heures.
+
+Régénération dans une zone isolée (`.swarm-fixtures/kit-v3-20261216/` du dépôt),
+à partir de copies des générateurs V1 et V2 ; l'espace Codex d'origine n'est
+pas modifié. Documents 01 à 08 et 10 régénérés, 11 et 12 inchangés. Le
+document 07 compte désormais 101 défis complémentaires. PowerPoint : 37
+diapositives, dont trois nouvelles (défis 6-7, 12, 17) dans le style défensif
+et fictif des autres ; numéros et durées proposées alignés sur le déroulé.
+
+Limites : l'outil de finalisation Codex (`artifact_tool_utils.mjs` 26.1112)
+n'est plus disponible ; le PowerPoint est l'export direct du générateur,
+contrôlé par structure (37 diapositives, notes présentes), recherche des
+références périmées et relecture des images des diapositives modifiées. Les
+Word modifiés ont été rendus par LibreOffice et relus sur les pages changées
+(26 pages au total, inchangé). Pas d'essai en classe ; pas d'ouverture dans
+Microsoft Office.
