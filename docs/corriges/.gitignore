@@ -1,0 +1,6 @@
+# Corrigés Word générés : binaires volumineux et sensibles (contiennent des
+# captures du lab avec flags masqués). Non versionnés tant que la diffusion
+# (public, emplacement) n'est pas décidée par Fabrice. Les sources de
+# génération sont dans .swarm-fixtures/corriges-20261216/ (gitignored) et les
+# preuves sur SWARM2.
+*.docx
