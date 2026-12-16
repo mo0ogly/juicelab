@@ -5,122 +5,105 @@ quiz:
   Q1:
     type: multiple_choice
     question_fr: |
-      Quelle est la mecanique technique de la mass
-      assignment vulnerability exploitee dans ce
-      challenge ?
+      Comment un compte administrateur est-il obtenu dans ce defi ?
     question_en: |
-      What's the technical mechanic of mass
-      assignment vulnerability exploited in this
-      challenge?
+      How is an administrator account obtained in this challenge?
     options_fr:
-      - "Le serveur fait du SQL injection sur le role"
-      - "L'endpoint POST /api/Users prend `req.body` (JSON parse complet) et le passe a Sequelize Model.create() sans filter. Si le body contient un champ NON-attendu comme `role`, il est enregistre tel quel dans la table Users. L'attaquant ajoute simplement `\"role\": \"admin\"` au JSON. Pattern : naive object spread = mass assignment vulnerability"
-      - "Le serveur a un bug dans bcrypt"
-      - "L'admin password est en clair"
+      - "En ajoutant le champ role avec la valeur admin au corps JSON de l'inscription, que le serveur enregistre."
+      - "En injectant du SQL dans le champ email de l'inscription."
+      - "En modifiant le JWT apres la connexion."
+      - "En devinant le mot de passe de l'administrateur."
     options_en:
-      - "Server does SQL injection on role"
-      - "POST /api/Users endpoint takes `req.body` (full JSON parse) and passes to Sequelize Model.create() without filter. If body contains UNEXPECTED field like `role`, it's stored as-is in Users table. Attacker simply adds `\"role\": \"admin\"` to JSON. Pattern: naive object spread = mass assignment vulnerability"
-      - "Server has bug in bcrypt"
-      - "Admin password is in clear"
-    correct: 1
+      - "By adding the role field with value admin to the registration JSON body, which the server stores."
+      - "By injecting SQL into the registration email field."
+      - "By changing the JWT after logging in."
+      - "By guessing the administrator's password."
+    correct: 0
     explanation_fr: |
-      Pattern reusable : NEVER spread `req.body`
-      directement dans Model.create. Toujours
-      ALLOWLIST les fields autorises. Cas reels :
-      Rails Mass Assignment 2012 (CVE-2012-2660),
-      GitHub default Rails Devise 2014 (CVE-2014-XXX).
-      Defense : attribute_allowlist (Rails),
-      Sequelize fields option, joi/zod schema. Source
-      : routes/verify.ts:50-55 + OWASP Mass
-      Assignment Cheat Sheet.
+      routes/verify.ts:53-55 resout le defi quand le corps de la requete porte role egal a admin ;
+      le serveur cree le compte avec ce role (reponse 201 observee sur 20.4.0). C'est une
+      assignation de masse : un champ que le client ne devrait pas fixer est accepte.
     explanation_en: |
-      Reusable pattern: NEVER spread `req.body`
-      directly in Model.create. Always ALLOWLIST
-      authorized fields. Real cases: Rails Mass
-      Assignment 2012 (CVE-2012-2660), GitHub
-      default Rails Devise 2014 (CVE-2014-XXX).
-      Defense: attribute_allowlist (Rails), Sequelize
-      fields option, joi/zod schema. Source: routes/
-      verify.ts:50-55 + OWASP Mass Assignment Cheat
-      Sheet.
+      routes/verify.ts:53-55 solves the challenge when the request body carries role equal to
+      admin; the server creates the account with that role (201 observed on 20.4.0). This is mass
+      assignment: a field the client should not set is accepted.
+    option_feedback_fr:
+      - "Juste : le serveur accepte un attribut sensible fourni par le client."
+      - "Faux : aucune requete SQL n'est detournee ; le champ est simplement accepte."
+      - "Faux : le role est fixe des la creation du compte, sans toucher au jeton."
+      - "Faux : c'est le defi Password Strength, pas celui-ci."
+    option_feedback_en:
+      - "Right: the server accepts a sensitive attribute supplied by the client."
+      - "Wrong: no SQL query is hijacked; the field is simply accepted."
+      - "Wrong: the role is set at account creation, without touching the token."
+      - "Wrong: that is the Password Strength challenge, not this one."
 
   Q2:
     type: multiple_choice
     question_fr: |
-      Codefixes #1 propose : "check if a role is
-      already defined on the user entity. If so, keep
-      it. If not, set 'customer' as fallback".
-      Pourquoi cette defense est-elle INSUFFISANTE ?
+      Le correctif 1 garde le role s'il est deja defini, sinon met customer. Pourquoi ne suffit-il pas ?
     question_en: |
-      Codefixes #1 proposes: "check if a role is
-      already defined on the user entity. If so, keep
-      it. If not, set 'customer' as fallback". Why is
-      this defense INSUFFICIENT?
+      Fix 1 keeps the role if already defined, otherwise sets customer. Why is it not enough?
     options_fr:
-      - "Parce que customer n'existe pas"
-      - "Parce que la condition 'if role is defined' s'evalue a TRUE quand l'attaquant injecte explicitly role='admin'. Le code 'keep it' preserves donc l'injection. Le fix correct (codefixes #3) OVERRIDE TOUJOURS le role a 'customer' independamment du body. Pattern : la defense doit etre fail-CLOSED (refuse l'input attaquant) pas fail-OPEN (accept l'input s'il est present)"
-      - "Parce que customer est deja admin"
-      - "Parce que les fallback sont insufficient"
+      - "Parce que customer n'est pas un role valide."
+      - "Parce qu'il casse la creation des portefeuilles des nouveaux comptes."
+      - "Parce que le role fourni par l'attaquant est justement deja defini, donc conserve."
+      - "Parce qu'il masque le role dans toutes les reponses de l'API."
     options_en:
-      - "Because customer doesn't exist"
-      - "Because 'if role is defined' condition evaluates to TRUE when attacker explicitly injects role='admin'. The 'keep it' code preserves the injection. Correct fix (codefixes #3) ALWAYS OVERRIDES role to 'customer' regardless of body. Pattern: defense must be fail-CLOSED (refuse attacker input) not fail-OPEN (accept input if present)"
-      - "Because customer is already admin"
-      - "Because fallbacks are insufficient"
-    correct: 1
+      - "Because customer is not a valid role."
+      - "Because it breaks wallet creation for new accounts."
+      - "Because the role supplied by the attacker is precisely already defined, so it is kept."
+      - "Because it hides the role in every API response."
+    correct: 2
     explanation_fr: |
-      Pattern reusable : la defense doit etre
-      DEFAULT-DENY (allowlist) pas DEFAULT-ALLOW
-      (blocklist conditional). Codefixes #1 fait du
-      conditional accept = vulnerable. Codefixes #3
-      fait du DEFAULT-DENY = secure. Source :
-      codefixes/registerAdminChallenge.info.yml
-      analysis + OWASP defense in depth principles.
+      L'explication officielle du correctif 1 : il permet toujours de choisir son role. Le
+      correctif retenu (registerAdminChallenge_3_correct.ts) fixe le role a customer quelle que
+      soit la valeur envoyee.
     explanation_en: |
-      Reusable pattern: defense must be DEFAULT-DENY
-      (allowlist) not DEFAULT-ALLOW (conditional
-      blocklist). Codefixes #1 does conditional
-      accept = vulnerable. Codefixes #3 does
-      DEFAULT-DENY = secure. Source: codefixes/
-      registerAdminChallenge.info.yml analysis +
-      OWASP defense in depth principles.
+      The official explanation of fix 1: it still lets anyone pick their role. The retained fix
+      (registerAdminChallenge_3_correct.ts) sets the role to customer whatever value is sent.
+    option_feedback_fr:
+      - "Faux : customer est le role par defaut de Juice Shop."
+      - "Faux : c'est le defaut du correctif 2, qui supprime toute la fonction."
+      - "Juste : la condition laisse passer exactement la valeur de l'attaquant."
+      - "Faux : c'est le correctif 4, qui n'empeche pas de choisir son role."
+    option_feedback_en:
+      - "Wrong: customer is the Juice Shop default role."
+      - "Wrong: that is the flaw of fix 2, which removes the whole function."
+      - "Right: the condition lets exactly the attacker's value through."
+      - "Wrong: that is fix 4, which does not prevent choosing one's role."
 
   Q3:
     type: multiple_choice
     question_fr: |
-      Quelle est la defense MODERNE la plus
-      EFFECTIVE pour empecher mass assignment dans
-      les endpoints REST ?
+      Quel principe generalise le correctif retenu ?
     question_en: |
-      What's the MOST EFFECTIVE MODERN defense to
-      prevent mass assignment in REST endpoints?
+      Which principle generalises the retained fix?
     options_fr:
-      - "Forcer HTTPS"
-      - "DTO (Data Transfer Object) explicit avec schema validation : (1) Definir un schema joi/zod/yup pour le request body. (2) Whitelist EXPLICITLY les fields acceptables (email, password, securityQuestion, etc.) (3) STRIP automatiquement tout autre field. (4) Validate types + ranges + formats. Combine avec ORM allowlist (Sequelize attributes filter, Mongoose select). Multi-layered defense. Source : OWASP Mass Assignment + zod docs"
-      - "Hashher tous les fields"
-      - "Disabler POST /api/Users"
+      - "Filtrer le mot admin dans le corps de la requete."
+      - "N'accepter du client que les champs prevus et fixer cote serveur les attributs sensibles comme le role."
+      - "Chiffrer le corps de la requete d'inscription."
+      - "Verifier le role seulement dans l'interface Angular."
     options_en:
-      - "Force HTTPS"
-      - "Explicit DTO (Data Transfer Object) with schema validation: (1) Define joi/zod/yup schema for request body. (2) EXPLICITLY whitelist acceptable fields (email, password, securityQuestion, etc.) (3) Automatically STRIP any other field. (4) Validate types + ranges + formats. Combined with ORM allowlist (Sequelize attributes filter, Mongoose select). Multi-layered defense. Source: OWASP Mass Assignment + zod docs"
-      - "Hash all fields"
-      - "Disable POST /api/Users"
+      - "Filter the word admin in the request body."
+      - "Accept only the expected fields from the client and set sensitive attributes such as the role on the server."
+      - "Encrypt the registration request body."
+      - "Check the role only in the Angular interface."
     correct: 1
     explanation_fr: |
-      Pattern reusable : DTO + schema validation est
-      le pattern moderne pour API REST. Frameworks
-      modernes (NestJS class-validator, FastAPI
-      Pydantic, Spring Boot @Valid) le font
-      automatiquement. Pour Express + Sequelize
-      (Juice Shop), il faut manually adopter joi/
-      zod ou utiliser Sequelize attributes filter.
-      Source : OWASP Mass Assignment Cheat Sheet +
-      zod / joi best practices.
+      C'est la defense contre l'assignation de masse decrite par l'OWASP Mass Assignment Cheat
+      Sheet : une liste des champs que le client peut fixer, et des valeurs sensibles imposees
+      par le serveur.
     explanation_en: |
-      Reusable pattern: DTO + schema validation is
-      modern REST API pattern. Modern frameworks
-      (NestJS class-validator, FastAPI Pydantic,
-      Spring Boot @Valid) do it automatically. For
-      Express + Sequelize (Juice Shop), must
-      manually adopt joi/zod or use Sequelize
-      attributes filter. Source: OWASP Mass
-      Assignment Cheat Sheet + zod / joi best
-      practices.
+      This is the defense against mass assignment described by the OWASP Mass Assignment Cheat
+      Sheet: a list of the fields the client may set, and sensitive values imposed by the server.
+    option_feedback_fr:
+      - "Faux : un filtre de mots oublie d'autres valeurs ou d'autres champs sensibles."
+      - "Juste : le role ne vient jamais de la requete du client."
+      - "Faux : le client choisit toujours le contenu qu'il chiffre."
+      - "Faux : un controle dans le navigateur se contourne ; la requete arrive quand meme au serveur."
+    option_feedback_en:
+      - "Wrong: a word filter misses other values or other sensitive fields."
+      - "Right: the role never comes from the client's request."
+      - "Wrong: the client still chooses the content it encrypts."
+      - "Wrong: a check in the browser is bypassed; the request still reaches the server."

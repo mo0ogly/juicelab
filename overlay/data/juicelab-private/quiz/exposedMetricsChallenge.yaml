@@ -5,85 +5,107 @@ quiz:
   Q1:
     type: multiple_choice
     question_fr: |
-      Pourquoi /metrics est-il un FIRST-TARGET
-      pour les pentesters en recon phase ?
+      Que publie la route /metrics de Juice Shop a quiconque l'appelle ?
     question_en: |
-      Why is /metrics a FIRST-TARGET for
-      pentesters in recon phase?
+      What does the Juice Shop /metrics route publish to anyone who calls it?
     options_fr:
-      - "Parce que /metrics est obligatoire"
-      - "Parce que c'est une CONVENTION INDUSTRY (Prometheus, gRPC, OpenAPI, GraphQL utilisent des paths standards). Pour les pentesters, ces paths sont well-known et reveletent souvent : (a) software version, (b) database stats, (c) request patterns, (d) memory/CPU. Pattern : connaitre les conventions = recon efficient. Tools : nuclei, gobuster avec wordlist common-paths"
-      - "Parce que metrics sont anonymes"
-      - "Parce que /metrics est sandbox"
+      - "Les hashes des mots de passe des utilisateurs."
+      - "Seulement l'heure et le fuseau du serveur."
+      - "La version de l'application, des compteurs de requetes et de defis resolus, et les metriques du processus Node.js."
+      - "Le contenu des paniers de chaque client."
     options_en:
-      - "Because /metrics is mandatory"
-      - "Because it's INDUSTRY CONVENTION (Prometheus, gRPC, OpenAPI, GraphQL use standard paths). For pentesters, these paths are well-known and often reveal: (a) software version, (b) database stats, (c) request patterns, (d) memory/CPU. Pattern: know conventions = efficient recon. Tools: nuclei, gobuster with common-paths wordlist"
-      - "Because metrics are anonymous"
-      - "Because /metrics is sandboxed"
-    correct: 1
+      - "The users' password hashes."
+      - "Only the server time and time zone."
+      - "The application version, request and solved-challenge counters, and the Node.js process metrics."
+      - "The content of every customer's basket."
+    correct: 2
     explanation_fr: |
-      Pattern reusable : recon = systematic
-      check des standard paths. Source :
-      OSINT methodology + Prometheus docs.
+      routes/metrics.ts declare une jauge de version (<app>_version_info), les defis resolus,
+      http_requests_count et collectDefaultMetrics (memoire, CPU, boucle d'evenements). La route
+      est servie sans controle d'acces (server.ts:725).
     explanation_en: |
-      Reusable pattern: recon = systematic
-      check of standard paths. Source:
-      OSINT methodology + Prometheus docs.
+      routes/metrics.ts declares a version gauge (<app>_version_info), solved challenges,
+      http_requests_count and collectDefaultMetrics (memory, CPU, event loop). The route is
+      served without access control (server.ts:725).
+    option_feedback_fr:
+      - "Faux : aucune metrique ne contient de donnee d'authentification."
+      - "Faux : la reponse est bien plus riche ; elle decrit l'application et son processus."
+      - "Juste : version et compteurs aident a cibler des vulnerabilites connues et a suivre l'activite."
+      - "Faux : les metriques sont des agregats, pas des donnees de commande."
+    option_feedback_en:
+      - "Wrong: no metric contains authentication data."
+      - "Wrong: the response is much richer; it describes the application and its process."
+      - "Right: version and counters help target known vulnerabilities and follow activity."
+      - "Wrong: metrics are aggregates, not order data."
 
   Q2:
     type: multiple_choice
     question_fr: |
-      Pourquoi exposer /metrics sans auth est
-      un anti-pattern security ?
+      Avec le User-Agent 'Prometheus', la route repond mais le defi n'est pas resolu. Pourquoi ?
     question_en: |
-      Why is exposing /metrics without auth
-      a security anti-pattern?
+      With the 'Prometheus' User-Agent, the route answers but the challenge is not solved. Why?
     options_fr:
-      - "Metrics sont publics"
-      - "Information disclosure : metrics revelent (a) software stack + version exacte (allows CVE matching), (b) database stats (size, connection pool), (c) request patterns (rate, errors), (d) memory/CPU (capacity planning attack). Cas reels : exposed Kubernetes /metrics revealed cluster topology, breach 2020. Defense : auth + network segmentation"
-      - "/metrics est cosmetique"
-      - "Aucun risque"
+      - "Pour ne pas compter la collecte du serveur de supervision comme une decouverte de l'eleve."
+      - "Parce que Prometheus chiffre sa requete."
+      - "Parce que la route refuse toute requete venant de Prometheus."
+      - "Pour bloquer les scanners de vulnerabilites."
     options_en:
-      - "Metrics are public"
-      - "Information disclosure: metrics reveal (a) software stack + exact version (allows CVE matching), (b) database stats (size, connection pool), (c) request patterns (rate, errors), (d) memory/CPU (capacity planning attack). Real cases: exposed Kubernetes /metrics revealed cluster topology, 2020 breach. Defense: auth + network segmentation"
-      - "/metrics is cosmetic"
-      - "No risk"
-    correct: 1
+      - "So that the monitoring server's scraping does not count as the student's discovery."
+      - "Because Prometheus encrypts its request."
+      - "Because the route refuses any request coming from Prometheus."
+      - "To block vulnerability scanners."
+    correct: 0
     explanation_fr: |
-      Pattern reusable : info disclosure
-      facilite la kill chain (CVE matching,
-      capacity attack). Source : analyse
-      Prometheus docs + breach reports.
+      routes/metrics.ts:86-90 ignore les User-Agents de challenges.metricsIgnoredUserAgents
+      (Prometheus, Alloy, promscrape). La route repond 200 dans les deux cas ; seul le
+      declenchement du defi change. Un User-Agent se falsifie : ce n'est pas un controle d'acces.
     explanation_en: |
-      Reusable pattern: info disclosure
-      eases kill chain (CVE matching,
-      capacity attack). Source: Prometheus
-      docs analysis + breach reports.
+      routes/metrics.ts:86-90 ignores the User-Agents of challenges.metricsIgnoredUserAgents
+      (Prometheus, Alloy, promscrape). The route answers 200 in both cases; only the challenge
+      trigger changes. A User-Agent can be forged: it is not access control.
+    option_feedback_fr:
+      - "Juste : la liste sert a ignorer la collecte legitime, pas a proteger la route."
+      - "Faux : le User-Agent est un simple en-tete en clair, sans effet sur le chiffrement."
+      - "Faux : la route repond 200 aussi a Prometheus."
+      - "Faux : un scanner peut envoyer n'importe quel User-Agent ; rien n'est bloque."
+    option_feedback_en:
+      - "Right: the list ignores legitimate scraping; it does not protect the route."
+      - "Wrong: the User-Agent is a plain header with no effect on encryption."
+      - "Wrong: the route also answers 200 to Prometheus."
+      - "Wrong: a scanner can send any User-Agent; nothing is blocked."
 
   Q3:
     type: multiple_choice
     question_fr: |
-      Defense canonique pour /metrics en
-      production ?
+      Quel correctif du coding challenge Juice Shop retient-il pour la route /metrics ?
     question_en: |
-      Canonical defense for /metrics in
-      production?
+      Which coding challenge fix does Juice Shop retain for the /metrics route?
     options_fr:
-      - "Disabler /metrics"
-      - "(1) Authentication required (basic auth ou client TLS cert specifique pour Prometheus server). (2) Network segmentation (Prometheus accessible uniquement par IP du Prometheus server). (3) Reverse proxy avec ACL strict. (4) Sanitize metrics (no PII, no precise version, no internal paths). Combine = defense en profondeur"
-      - "Mots de passe forts"
-      - "Encrypter les metrics"
+      - "Bloquer la route pour tout le monde."
+      - "Changer seulement les reglages de collecte des metriques."
+      - "Renommer la route pour la rendre moins evidente."
+      - "Reserver la route aux administrateurs."
     options_en:
-      - "Disable /metrics"
-      - "(1) Authentication required (basic auth or specific client TLS cert for Prometheus server). (2) Network segmentation (Prometheus accessible only by Prometheus server IP). (3) Reverse proxy with strict ACL. (4) Sanitize metrics (no PII, no precise version, no internal paths). Combine = defense in depth"
-      - "Strong passwords"
-      - "Encrypt metrics"
-    correct: 1
+      - "Block the route for everyone."
+      - "Only change the metrics collection settings."
+      - "Rename the route to make it less obvious."
+      - "Restrict the route to administrators."
+    correct: 3
     explanation_fr: |
-      Pattern reusable : defense en profondeur
-      pour les internal endpoints. Source :
-      Prometheus security docs + OWASP.
+      Le correctif retenu (exposedMetricsChallenge_3_correct.ts) ajoute security.isAdmin() sur
+      la route. Son explication officielle precise qu'il suppose qu'un utilisateur ordinaire ne
+      puisse pas devenir administrateur ; sinon il faut une protection supplementaire.
     explanation_en: |
-      Reusable pattern: defense in depth for
-      internal endpoints. Source: Prometheus
-      security docs + OWASP.
+      The retained fix (exposedMetricsChallenge_3_correct.ts) adds security.isAdmin() to the
+      route. Its official explanation notes it assumes a regular user cannot become
+      administrator; otherwise an extra protection is needed.
+    option_feedback_fr:
+      - "Faux : l'explication officielle note que cela prive aussi les administrateurs de la route."
+      - "Faux : la route reste publique ; seuls des reglages fonctionnels changent."
+      - "Faux : un nom moins evident reste trouvable ; ce n'est pas un controle."
+      - "Juste : seul un role verifie cote serveur accede aux metriques."
+    option_feedback_en:
+      - "Wrong: the official explanation notes this also locks administrators out."
+      - "Wrong: the route stays public; only functional settings change."
+      - "Wrong: a less obvious name can still be found; it is not a control."
+      - "Right: only a role checked on the server reaches the metrics."

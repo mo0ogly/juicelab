@@ -5,74 +5,106 @@ quiz:
   Q1:
     type: multiple_choice
     question_fr: |
-      Pourquoi des wallets retires du UI restent
-      reachables ?
+      Pourquoi une adresse de cryptomonnaie qui n'est plus promue reste-t-elle une redirection acceptee ?
     question_en: |
-      Why do UI-removed wallets remain reachable?
+      Why does a cryptocurrency address that is no longer promoted remain an accepted redirect?
     options_fr:
-      - "Bug Angular"
-      - "Config drift : la feature est retiree du UI mais l'allowlist (lib/insecurity.ts:124) garde les URLs. Pattern reusable : decommissioning incomplete = surface latente. Cas reels : Equifax 2017 Struts URL config nginx, Capital One 2019 IAM role orphelin"
-      - "Tres efficace"
-      - "Standard ISO"
+      - "Parce que le navigateur garde l'ancienne page en cache."
+      - "Parce que la liste d'autorisation du serveur contient encore les anciennes adresses."
+      - "Parce que la redirection est faite cote client par Angular."
+      - "Parce que HTTPS autorise toute redirection vers un site chiffre."
     options_en:
-      - "Angular bug"
-      - "Config drift: feature removed from UI but allowlist (lib/insecurity.ts:124) keeps URLs. Reusable pattern: incomplete decommissioning = latent surface. Real cases: Equifax 2017 Struts URL nginx config, Capital One 2019 orphan IAM role"
-      - "Very efficient"
-      - "ISO standard"
+      - "Because the browser keeps the old page in cache."
+      - "Because the server allowlist still contains the old addresses."
+      - "Because the redirect is done on the client by Angular."
+      - "Because HTTPS allows any redirect to an encrypted site."
     correct: 1
     explanation_fr: |
-      Pattern reusable : config drift = vulnerabilite
-      latente. Source : OWASP A05 Misconfiguration.
+      routes/redirect.ts:15-16 ne redirige que si isRedirectAllowed(toUrl) ; les adresses
+      Bitcoin, Dash et Ether figurent toujours dans redirectAllowlist (lib/insecurity.ts:122-126).
+      Retirer une fonction de l'interface ne retire pas son entree de la liste.
     explanation_en: |
-      Reusable pattern: config drift = latent
-      vulnerability. Source: OWASP A05
-      Misconfiguration.
+      routes/redirect.ts:15-16 only redirects if isRedirectAllowed(toUrl); the Bitcoin, Dash and
+      Ether addresses are still in redirectAllowlist (lib/insecurity.ts:122-126). Removing a
+      feature from the interface does not remove its list entry.
+    option_feedback_fr:
+      - "Faux : la redirection est decidee par le serveur a chaque requete."
+      - "Juste : l'entree oubliee dans la liste rend la redirection toujours valide."
+      - "Faux : c'est la route serveur /redirect qui repond par une redirection."
+      - "Faux : le chiffrement du site cible n'entre pas dans la decision."
+    option_feedback_en:
+      - "Wrong: the server decides the redirect on every request."
+      - "Right: the forgotten list entry keeps the redirect valid."
+      - "Wrong: the server route /redirect answers with the redirect."
+      - "Wrong: the target site's encryption plays no part in the decision."
 
   Q2:
     type: multiple_choice
     question_fr: |
-      Comment decouvrir des features decommissioned ?
+      Plusieurs correctifs du coding challenge ne retirent qu'une adresse. Lequel est retenu ?
     question_en: |
-      How to discover decommissioned features?
+      Several coding challenge fixes remove only one address. Which one is retained?
     options_fr:
-      - "Demander au CTO"
-      - "(1) web.archive.org (Wayback Machine) - snapshots historiques. (2) git log de l'app si open-source. (3) archive.today. (4) Old sitemap.xml. (5) GitHub Pages history. (6) Allowlist files (lib/insecurity, nginx, IAM policies). Pattern : surfaces decommissioned souvent reachables"
-      - "C'est secret"
-      - "Impossible"
+      - "Retirer seulement l'adresse Bitcoin."
+      - "Retirer seulement l'adresse Ether."
+      - "Supprimer toute la fonction de redirection."
+      - "Retirer les trois adresses obsoletes de la liste."
     options_en:
-      - "Ask CTO"
-      - "(1) web.archive.org (Wayback Machine) - historical snapshots. (2) git log if open-source. (3) archive.today. (4) Old sitemap.xml. (5) GitHub Pages history. (6) Allowlist files (lib/insecurity, nginx, IAM policies). Pattern: decommissioned surfaces often reachable"
-      - "It's secret"
-      - "Impossible"
-    correct: 1
+      - "Remove only the Bitcoin address."
+      - "Remove only the Ether address."
+      - "Remove the whole redirect feature."
+      - "Remove the three obsolete addresses from the list."
+    correct: 3
     explanation_fr: |
-      Pattern reusable : history mining. Source :
-      OWASP Web Security Testing Guide.
+      L'explication officielle du correctif retenu : nettoyer une liste d'autorisation
+      completement et la revoir regulierement, sinon elle s'affaiblit avec le temps
+      (redirectCryptoCurrencyChallenge.info.yml).
     explanation_en: |
-      Reusable pattern: history mining. Source: OWASP
-      Web Security Testing Guide.
+      The retained fix's official explanation: clean an allowlist completely and review it
+      regularly, otherwise it weakens over time (redirectCryptoCurrencyChallenge.info.yml).
+    option_feedback_fr:
+      - "Faux : deux adresses obsoletes restent acceptees."
+      - "Faux : deux adresses obsoletes restent acceptees."
+      - "Faux : la boutique a besoin de ses redirections legitimes ; ce n'est pas un des correctifs proposes."
+      - "Juste : chaque entree devenue inutile est retiree."
+    option_feedback_en:
+      - "Wrong: two obsolete addresses remain accepted."
+      - "Wrong: two obsolete addresses remain accepted."
+      - "Wrong: the shop needs its legitimate redirects; this is not one of the proposed fixes."
+      - "Right: every entry that became useless is removed."
 
   Q3:
     type: multiple_choice
     question_fr: |
-      Defense canonique pour decommissioning
-      proprement ?
+      Quelle pratique empeche une liste d'autorisation de s'affaiblir avec le temps ?
     question_en: |
-      Canonical defense for clean decommissioning?
+      Which practice prevents an allowlist from weakening over time?
     options_fr:
-      - "Esperance"
-      - "Checklist signoff retirant SIMULTANEMENT : (a) UI element, (b) backend route, (c) allowlist entries, (d) config keys, (e) database tables, (f) DNS records, (g) test fixtures. CI audit grep references orphelines + Sunset HTTP header (RFC 8594) + test coverage URL=404 apres retrait"
-      - "Plus de feature"
-      - "Aucune defense"
+      - "La revoir regulierement et retirer chaque entree en meme temps que la fonction qu'elle servait."
+      - "Ajouter un commentaire 'obsolete' a cote des anciennes entrees."
+      - "Comparer les URL avec includes() pour etre plus souple."
+      - "Ranger la liste dans un fichier de configuration chiffre."
     options_en:
-      - "Hope"
-      - "Signoff checklist SIMULTANEOUSLY removing: (a) UI element, (b) backend route, (c) allowlist entries, (d) config keys, (e) database tables, (f) DNS records, (g) test fixtures. CI audit grep orphan references + Sunset HTTP header (RFC 8594) + test coverage URL=404 after removal"
-      - "No more features"
-      - "No defense"
-    correct: 1
+      - "Review it regularly and remove each entry together with the feature it served."
+      - "Add an 'obsolete' comment next to the old entries."
+      - "Compare URLs with includes() to be more flexible."
+      - "Store the list in an encrypted configuration file."
+    correct: 0
     explanation_fr: |
-      Pattern reusable : decommissioning discipline.
-      Source : OWASP A05 + RFC 8594.
+      Une liste d'autorisation n'est sure que si elle est exacte. Juice Shop montre aussi le
+      risque inverse : isRedirectAllowed compare avec includes() (lib/insecurity.ts:136), ce qui
+      accepte une URL qui contient seulement une entree autorisee (defi redirectChallenge).
     explanation_en: |
-      Reusable pattern: decommissioning discipline.
-      Source: OWASP A05 + RFC 8594.
+      An allowlist is only safe if it is accurate. Juice Shop also shows the opposite risk:
+      isRedirectAllowed compares with includes() (lib/insecurity.ts:136), which accepts a URL that
+      merely contains an allowed entry (redirectChallenge).
+    option_feedback_fr:
+      - "Juste : la liste suit le cycle de vie des fonctions."
+      - "Faux : un commentaire n'a aucun effet ; l'entree reste acceptee."
+      - "Faux : includes() est justement la faille du defi voisin redirectChallenge."
+      - "Faux : le chiffrement protege le fichier, pas l'exactitude de son contenu."
+    option_feedback_en:
+      - "Right: the list follows the features' life cycle."
+      - "Wrong: a comment has no effect; the entry stays accepted."
+      - "Wrong: includes() is precisely the flaw of the neighbouring redirectChallenge."
+      - "Wrong: encryption protects the file, not the accuracy of its content."

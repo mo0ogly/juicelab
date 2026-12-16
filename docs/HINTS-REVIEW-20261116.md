@@ -296,3 +296,15 @@ genai.owasp.org (édition 2025 : LLM01, LLM02, LLM06, LLM07).
 Non produits : les trois défis d'infrastructure et les deux défis passkey ;
 les agents de rédaction ont été arrêtés par les protections de sécurité du
 modèle. Reprise après l'accès Defense du Cyber Verification Program.
+
+## Parcours étendu à 17 défis — 2026-12-16
+
+Décision de Fabrice : exposedMetrics, redirectCryptoCurrency (groupe 1),
+weakPassword (groupe 2), registerAdmin (groupe 3), comptés dans le diplôme.
+Solutions N5 rejouées sur conteneur jetable 20.4.0 (métriques résolues avec
+curl mais pas avec le User-Agent Prometheus, redirection 302, connexion
+admin123, inscription avec role admin). Hints alignés sur les lignes 20.4.0,
+règle du User-Agent ajoutée, emoji retiré. Les quatre quiz, de qualité
+insuffisante (bonne réponse toujours en position 1, distracteurs absurdes,
+cas réels non sourcés, placeholder « CVE-2014-XXX »), ont été réécrits à
+partir du code et des codefix 20.4.0, avec commentaires par option.
