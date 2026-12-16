@@ -40,20 +40,19 @@ hints:
   N3:
     cost_pct: 20
     text_fr: |
-      Tu as donc deux pre-requis : etre administrateur (challenge Login
-      Admin), et acceder a la section admin (challenge Admin Section).
-      Une fois sur la page Administration, la liste des feedbacks
-      s'affiche. Pour chaque feedback 5 etoiles, il y a un bouton ou
-      une icone permettant la suppression. Selon les versions, ce
-      bouton peut etre desactive cote frontend mais l'action reste
-      possible cote API.
+      Par l'interface, le chemin passe par un compte administrateur
+      (challenge Login Admin) et la page Administration (challenge Admin
+      Section), qui liste les feedbacks avec un bouton de suppression.
+      Cette page n'est protegee que cote client : cote serveur, la
+      suppression d'un feedback n'exige qu'un jeton valide, quel que
+      soit le compte connecte.
     text_en: |
-      Two prerequisites then: be admin (Login Admin challenge) and reach
-      the admin section (Admin Section challenge). Once on the
-      Administration page, the feedback list appears. For each 5-star
-      feedback, there is a button or icon to delete. Depending on
-      versions, this button may be disabled on the frontend but the
-      action is still reachable through the API.
+      Through the interface, the path goes through an administrator
+      account (Login Admin challenge) and the Administration page (Admin
+      Section challenge), which lists feedback with a delete button.
+      That page is only guarded on the client: on the server, deleting
+      a feedback only requires a valid token, whatever account is
+      logged in.
     pedagogical_intent: |
       Compose three prior knowledge: SQLi, route discovery, deletion mechanism.
 

@@ -5,41 +5,44 @@ quiz:
   Q1:
     type: multiple_choice
     question_fr: |
-      Quelle chaine de vulnerabilites est necessaire pour resoudre Five-
-      Star Feedback (suppression d'un feedback existant) ?
+      Five-Star Feedback est resolu quand il ne reste plus aucun avis 5 etoiles.
+      Quel defaut cote serveur permet de supprimer ces avis ?
     question_en: |
-      Which vulnerability chain is needed to solve Five-Star Feedback
-      (deletion of an existing feedback)?
+      Five-Star Feedback is solved when no 5-star review remains.
+      Which server-side flaw allows deleting these reviews?
     options_fr:
-      - "Une seule injection SQL suffit pour supprimer le feedback"
-      - "Une SQLi pour obtenir un JWT admin, puis un Broken Access Control sur l'endpoint de suppression"
-      - "Une attaque XSS persistante puis un CSRF"
-      - "Un DOS pour faire crasher le serveur, qui supprime ses logs au reboot"
+      - "Il faut d'abord une injection SQL : seul un jeton administrateur autorise la suppression."
+      - "La route DELETE /api/Feedbacks/:id verifie seulement qu'un jeton est valide, pas que l'utilisateur a le droit de supprimer cet avis."
+      - "Une attaque XSS persistante suivie d'un CSRF sur le formulaire de contact."
+      - "Un deni de service qui vide la table des avis au redemarrage du serveur."
     options_en:
-      - "A single SQL injection is enough to delete the feedback"
-      - "A SQLi to obtain an admin JWT, then a Broken Access Control on the deletion endpoint"
-      - "A persistent XSS then a CSRF"
-      - "A DoS that crashes the server, which deletes logs on reboot"
+      - "A SQL injection comes first: only an administrator token allows deletion."
+      - "The DELETE /api/Feedbacks/:id route only checks that a token is valid, not that the user may delete that review."
+      - "A persistent XSS followed by a CSRF on the contact form."
+      - "A denial of service that empties the reviews table when the server restarts."
     correct: 1
     explanation_fr: |
-      C'est typique en pentest reel : les vulns isolees sont souvent
-      tolerables, leur composition est catastrophique. Ici, SQLi pour
-      escalader en admin, puis BAC pour utiliser l'endpoint admin de
-      suppression.
+      Juice Shop protege /api/Feedbacks/:id par security.isAuthorized()
+      (server.ts:394) : n'importe quel jeton valide suffit. Le bouton de
+      suppression n'apparait que dans la page d'administration, protegee cote
+      client seulement ; un compte ordinaire peut appeler l'API directement.
+      Defense : verifier cote serveur le role ou la propriete de l'avis.
     explanation_en: |
-      Typical of real pentests: isolated vulns are often tolerable,
-      their composition is catastrophic. Here, SQLi to escalate to
-      admin, then BAC to abuse the admin deletion endpoint.
+      Juice Shop protects /api/Feedbacks/:id with security.isAuthorized()
+      (server.ts:394): any valid token is enough. The delete button only
+      appears on the administration page, guarded on the client only; an
+      ordinary account can call the API directly. Defense: check the role or
+      the review's ownership on the server.
     option_feedback_fr:
-      - "Faux : une injection seule ne supprime rien ici ; il faut ensuite appeler la suppression."
-      - "Chemin courant, via le bouton de suppression de la page d'administration. Mais le serveur n'exige qu'un jeton valide sur DELETE /api/Feedbacks/:id (server.ts:394) : un compte ordinaire suffit en appelant l'API, c'est le controle d'acces defaillant."
+      - "Faux : c'est un chemin possible par l'interface d'administration, pas une condition ; le serveur accepte le jeton de tout compte connecte."
+      - "Juste : l'authentification est verifiee, l'autorisation non ; c'est un controle d'acces defaillant."
       - "Faux : aucune de ces failles n'intervient dans la suppression des avis."
       - "Faux : le defi est resolu quand il ne reste aucun avis 5 etoiles en base (routes/verify.ts:235), pas par un plantage."
     option_feedback_en:
-      - "Wrong: an injection alone deletes nothing here; the deletion must then be called."
-      - "Common path, through the delete button of the administration page. But the server only requires a valid token on DELETE /api/Feedbacks/:id (server.ts:394): an ordinary account is enough by calling the API, which is the broken access control."
-      - "Wrong: none of these flaws is involved in deleting feedback."
-      - "Wrong: the challenge is solved when no 5-star feedback remains in the database (routes/verify.ts:235), not by a crash."
+      - "Wrong: it is one possible path through the administration interface, not a requirement; the server accepts the token of any logged-in account."
+      - "Right: authentication is checked, authorization is not; this is broken access control."
+      - "Wrong: none of these flaws is involved in deleting reviews."
+      - "Wrong: the challenge is solved when no 5-star review remains in the database (routes/verify.ts:235), not by a crash."
 
   Q2:
     type: multiple_choice

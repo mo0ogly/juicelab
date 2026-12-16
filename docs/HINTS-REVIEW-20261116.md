@@ -76,8 +76,11 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
   question : `feedbackChallenge` Q1 présente l'injection SQL comme nécessaire,
   alors que `DELETE /api/Feedbacks/:id` n'exige qu'un jeton valide
   (`server.ts:394`) ; `passwordHashLeakChallenge` Q3 parle de bcrypt, alors que
-  Juice Shop stocke du MD5 sans sel (`lib/insecurity.ts:41`). Réécriture des
-  questions à décider.
+  Juice Shop stocke du MD5 sans sel (`lib/insecurity.ts:41`). Questions
+  réécrites le 2026-12-16 à la demande de Fabrice, ainsi que le hint N3 de
+  `feedbackChallenge` (qui présentait l'administrateur comme pré-requis).
+  Vérifié sur conteneur jetable 20.4.0 : DELETE /api/Feedbacks/:id renvoie
+  401 sans jeton et 200 avec un compte ordinaire, défi résolu.
 - **Navigateur** : Chrome 130 plante au démarrage (code 133, SIGTRAP) dans la
   session du 2026-11-16, avec ou sans bac à sable ; cause non établie. Les
   voies purement UI ne sont pas rejouées tant que ce point reste ouvert.
