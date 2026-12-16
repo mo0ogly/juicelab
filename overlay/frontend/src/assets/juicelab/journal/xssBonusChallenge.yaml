@@ -15,3 +15,5 @@ journal_prompts:
     layer. 4. Transfer it to a fictional booking app and describe a defensive check and expected
     result. Distinguish a proposed check from an executed one. Aim for at least 50 useful words;
     word count does not grade quality.'
+  defense_fr: "Défense dans le code : ouvre le coding challenge natif (Find It puis Fix It). Le point d'injection est celui de DOM XSS : vérifie si le correctif que tu retiens bloque aussi la charge utile bonus (iframe du lecteur SoundCloud), et explique pourquoi un correctif qui ne change que le contexte du contournement ne suffit pas."
+  defense_en: "Defense in code: open the native coding challenge (Find It, then Fix It). The injection point is the DOM XSS one: check whether the fix you retain also blocks the bonus payload (SoundCloud player iframe), and explain why a fix that only changes the bypass context is not enough."

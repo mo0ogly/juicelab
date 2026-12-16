@@ -14,3 +14,5 @@ journal_prompts:
     it to a fictional booking app and describe a defensive check and expected result. Distinguish
     a proposed check from an executed one. Aim for at least 50 useful words; word count does not
     grade quality.'
+  defense_fr: "Défense dans le code : ouvre le coding challenge natif (Find It puis Fix It). Repère la configuration qui expose le dossier /ftp, puis compare les correctifs : retirer seulement le listing suffit-il si un nom de fichier peut être deviné ? Note ce que le correctif retenu implique pour les fichiers légitimes du dossier."
+  defense_en: "Defense in code: open the native coding challenge (Find It, then Fix It). Locate the configuration that exposes the /ftp folder, then compare the fixes: is removing only the listing enough when a file name can be guessed? Note what the retained fix implies for the folder's legitimate files."

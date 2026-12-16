@@ -14,3 +14,5 @@ journal_prompts:
     4. Transfer it to a fictional booking app and describe a defensive check and expected result.
     Distinguish a proposed check from an executed one. Aim for at least 50 useful words; word count
     does not grade quality.'
+  defense_fr: "Défense dans le code : ouvre le coding challenge natif (Find It puis Fix It). Repère la route qui sert la section d'administration dans l'application cliente, puis compare les correctifs : chemin obfusqué, contrôle d'accès, séparation de l'administration. Explique ce que chaque option laisse encore à la portée d'un attaquant."
+  defense_en: "Defense in code: open the native coding challenge (Find It, then Fix It). Locate the route that serves the administration section in the client application, then compare the fixes: obfuscated path, access control, separating administration. Explain what each option still leaves within an attacker's reach."

@@ -33,6 +33,15 @@ vers une application fictive différente. Le QCM fournit un score automatique ;
 il ne suffit pas à démontrer la capacité d’analyse ou de création. Le professeur
 évalue le raisonnement avec la [grille dédiée](TEACHER-GUIDE-FR.md).
 
+Pour les six défis du parcours dotés d’un correctif natif (Score Board,
+Directory Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload), le
+journal ajoute une consigne « Défense dans le code ». Elle renvoie à la page native
+`#/coding-challenge/<clé>` de Juice Shop 20.4.0 (Find It puis Fix It) et oriente la
+comparaison des correctifs d’après leurs explications officielles. La consigne vient
+des champs optionnels `defense_fr` / `defense_en` du pack journal ; un défi sans
+correctif natif n’en a pas. Le choix de l’élève sur cette page n’est pas remonté
+au dashboard.
+
 Enregistrer le journal exige cinq mots dans l’interface existante. Le conseil de
 cinquante mots est une aide à la rédaction ; les badges conservent leur propre
 règle de longueur. Aucune de ces longueurs ne mesure la qualité de la réponse.

@@ -56,6 +56,10 @@ const MIN_WORDS = 5
       <ng-container *ngIf="prompt() as p">
         <mat-card-subtitle>{{ p }}</mat-card-subtitle>
       </ng-container>
+      <p *ngIf="defensePrompt() as d" class="defense">
+        <mat-icon>code</mat-icon>
+        <a [href]="codingChallengeHref()" target="_blank" rel="noopener">{{ d }}</a>
+      </p>
       <mat-card-content>
         <mat-form-field appearance="outline" style="width: 100%;">
           <textarea
@@ -140,6 +144,9 @@ const MIN_WORDS = 5
   `,
   styles: [`
     .journal-form { max-width: 720px; margin: 16px 0; color: inherit; }
+    .defense { display: flex; align-items: flex-start; gap: 8px; margin: 4px 16px 12px; font-size: 13px; }
+    .defense mat-icon { font-size: 18px; width: 18px; height: 18px; flex: none; }
+    .defense a { color: inherit; text-decoration: underline; }
     .challenge-brief {
       margin: 8px 16px 16px;
       padding: 12px 14px;
@@ -235,6 +242,22 @@ export class JournalFormComponent {
       ? challenge.journal.before_solve
       : challenge.journal.after_solve
   })
+
+  /**
+   * After-solve prompt for the native coding challenge (Find It / Fix It),
+   * from the optional defense_fr / defense_en fields of the journal pack.
+   * Null in the before phase, when the pack has no such field (challenge
+   * without codefixes) or when the pack failed to load.
+   */
+  readonly defensePrompt = computed(() => {
+    const j = this.journal()
+    if (this.phase() !== 'after' || !j) return null
+    const text = this.language() === 'fr' ? j.journal_prompts.defense_fr : j.journal_prompts.defense_en
+    return text?.trim() ? text : null
+  })
+
+  /** Hash route of the native Juice Shop coding challenge page for this challenge. */
+  readonly codingChallengeHref = computed(() => '#/coding-challenge/' + encodeURIComponent(this.challengeKey()))
 
   readonly prompt = computed(() => {
     const lang = this.language()

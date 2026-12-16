@@ -87,6 +87,11 @@ export interface JournalPack {
     before_solve_en: string
     after_solve_fr: string
     after_solve_en: string
+    /** Optional after-solve prompt pointing to the native Juice Shop coding
+     *  challenge (Find It / Fix It) of this challenge. Present only in packs
+     *  whose challenge ships codefixes (data/static/codefixes/<key>_*). */
+    defense_fr?: string
+    defense_en?: string
   }
 }
 

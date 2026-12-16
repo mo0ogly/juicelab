@@ -33,6 +33,14 @@ fictional application. A multiple-choice quiz gives an automatic score, but does
 not establish analysis or creation skills. Teachers assess reasoning with the
 [separate rubric](TEACHER-GUIDE.md).
 
+For the six course challenges that ship a native fix (Score Board, Directory
+Listing, Login Admin, Admin Section, DOM XSS, Bonus Payload), the journal adds a
+"Defense in code" prompt. It links to the native Juice Shop 20.4.0 page
+`#/coding-challenge/<key>` (Find It, then Fix It) and steers the comparison of fixes
+from their official explanations. The prompt comes from the optional `defense_fr` /
+`defense_en` fields of the journal pack; a challenge without a native fix has none.
+The student's choice on that page is not reported to the dashboard.
+
 The existing interface requires five words to save. The fifty-word advice helps
 writing; badges retain their own length rule. None of these counts measures
 response quality. Journal synchronisation depends on configuration and receipt
