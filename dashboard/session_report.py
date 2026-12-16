@@ -14,6 +14,7 @@ import sqlite3
 from typing import Any
 
 import monitor
+from item_analysis import debrief, quiz_items
 from learning_story import in_session, split_sessions
 
 
@@ -53,7 +54,8 @@ def build_session_report(conn: sqlite3.Connection, cohort_id: str,
     ``stuck_on`` ; ``absent`` [{token, name}] (validated, no event in the
     session) ; ``challenges`` [{key, attempted, solved, avg_hints, rework}]
     sorted by solve rate then key ; ``to_review`` (count of attendees with
-    a reason plus absents).
+    a reason plus absents) ; ``quiz_items`` and ``debrief`` (see
+    item_analysis, computed on the events of this session only).
     """
     events = cohort_events(conn, cohort_id)
     sessions = split_sessions(events)
@@ -67,10 +69,9 @@ def build_session_report(conn: sqlite3.Connection, cohort_id: str,
     stuck_hints = monitor._seuils()["stuck_hints"]
     roster = _roster(conn, cohort_id)
 
+    in_events = [ev for ev in events if in_session(ev, session)]
     per: dict[str, dict[str, dict[str, Any]]] = {}
-    for ev in events:
-        if not in_session(ev, session):
-            continue
+    for ev in in_events:
         per.setdefault(ev["student_token"], {})
         key = ev["challenge_key"]
         if not key:
@@ -113,7 +114,9 @@ def build_session_report(conn: sqlite3.Connection, cohort_id: str,
         })
     challenges.sort(key=lambda c: (c["solved"] / c["attempted"], c["key"]))
 
+    items = quiz_items(in_events)
     return {
+        "quiz_items": items, "debrief": debrief(items, challenges),
         "cohort_id": cohort_id, "session": session, "sessions": sessions,
         "students": students, "absent": absent, "challenges": challenges,
         "stuck_hints": stuck_hints,

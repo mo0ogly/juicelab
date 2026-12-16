@@ -349,7 +349,7 @@ juicelab/
 │   ├── schema.sql               table events
 │   ├── verify_proof.py          vérificateur HMAC standalone (offline)
 │   ├── templates/               Jinja2 (dashboard.html, login.html, journal_modal.html)
-│   ├── tests/                   pytest (10 tests, SQLite hermétique)
+│   ├── tests/                   pytest (SQLite hermétique ; temporaires dans .swarm-fixtures/pytest-dashboard, voir tests/conftest.py)
 │   └── requirements.txt
 │
 ├── docker/                      Déploiement Docker Compose

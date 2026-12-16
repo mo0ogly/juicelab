@@ -191,3 +191,19 @@ def test_lang_cookie_https_secure(monkeypatch):
     c = app.test_client()
     r = c.get("/x?lang=en")
     assert "Secure" in r.headers.get("Set-Cookie", "")
+
+
+def test_no_catalog_uses_reserved_key_placeholder():
+    """t(key, **fmt) reserves the name ``key`` : a ``{key}`` placeholder
+    makes every render of that label raise TypeError (seen 2026-12-16)."""
+    import json
+    import string
+    i18n_dir = Path(__file__).resolve().parent.parent / "i18n"
+    bad = []
+    for cat in sorted(i18n_dir.glob("*.json")):
+        for k, v in json.loads(cat.read_text(encoding="utf-8")).items():
+            if isinstance(v, str):
+                names = {f for _, f, _, _ in string.Formatter().parse(v) if f}
+                if "key" in names:
+                    bad.append(f"{cat.name}:{k}")
+    assert bad == []

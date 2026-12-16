@@ -108,6 +108,46 @@
     </table>
   </div>
   <p class="report-note">{{ t('REPORT_RULES', n=report.stuck_hints) }}</p>
+
+  {% macro letter(c) %}{% if c == 'other' %}{{ t('REPORT_CHOICE_OTHER') }}{% elif c %}{{ c }}{% else %}-{% endif %}{% endmacro %}
+  <h2 class="section-title">{{ t('REPORT_DEBRIEF') }}</h2>
+  <ul class="report-review">
+  {% for q in report.debrief.questions %}
+    <li>{{ t('REPORT_DEBRIEF_QUESTION', chal=q.key, q=q.question, rate=q.rate, correct=q.correct, n=q.n, top=letter(q.top_wrong)) }}</li>
+  {% else %}
+    <li>{{ t('REPORT_DEBRIEF_NO_QUESTION') }}</li>
+  {% endfor %}
+  {% if report.debrief.costly %}
+    <li>{{ t('REPORT_DEBRIEF_COSTLY', chal=report.debrief.costly.key, avg=report.debrief.costly.avg_hints) }}</li>
+  {% endif %}
+  </ul>
+
+  {% if report.quiz_items %}
+  <h2 class="section-title">{{ t('REPORT_QUIZ_ITEMS') }}</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr>
+        <th>{{ t('STUDENT_DETAIL_CHALLENGE') }}</th>
+        <th>{{ t('REPORT_COL_QUESTION') }}</th>
+        <th class="num">{{ t('REPORT_COL_RATE') }}</th>
+        <th>{{ t('REPORT_COL_CHOICES') }}</th>
+        <th>{{ t('REPORT_COL_TOP_WRONG') }}</th>
+      </tr></thead>
+      <tbody>
+      {% for i in report.quiz_items %}
+        <tr>
+          <td>{{ i.key }}</td>
+          <td>{{ i.question }}</td>
+          <td class="num">{{ i.rate }} % ({{ i.correct }}/{{ i.n }})</td>
+          <td>{{ i.choices.A }} / {{ i.choices.B }} / {{ i.choices.C }} / {{ i.choices.D }} / {{ i.choices.other }}</td>
+          <td>{{ letter(i.top_wrong) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="report-note">{{ t('REPORT_QUIZ_NOTE') }}</p>
+  {% endif %}
 {% endif %}
 </div>
 <script nonce="{{ csp_nonce }}">

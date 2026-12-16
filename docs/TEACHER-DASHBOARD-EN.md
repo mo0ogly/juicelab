@@ -439,10 +439,25 @@ sessions. The cut uses the server clock.
   - **Who finished what**: solved and started-unsolved per student.
   - **Challenges to rework**: flagged when fewer than half of the students
     who tried them in the session solved them; least solved first.
+  - **Debrief: go over first**: up to three quiz questions under 50 % right
+    answers (lowest rate first) with the most chosen wrong answer, and the
+    challenge with the highest average hint count per student.
+  - **Quiz: answers per question**: for each challenge and Q1-Q3, right
+    answer rate, spread of choices A-D (pack options 1-4) and "other" (no
+    answer or invalid value), most frequent error. Only each student's first
+    submission counts: the quiz shows right/wrong after submitting. Option
+    texts stay in the private packs, which the dashboard does not read.
+    Computed in `dashboard/item_analysis.py`.
   - **Print** button (print layout, navigation hidden).
 
 Limits: story times come from the student's machine; a session interrupted
 by a break longer than the horizon counts as two.
+With a small group, quiz rates are a hint for the debrief, not a measure of
+question difficulty or of learning.
+Since 2026-12-16, Q1, Q2 and Q3 are sent as given: option index for multiple
+choice, text for an open question (counted as "other" in this table). Before,
+Q2 was forced to a number and an open Q2 would have scored 0; no pack was
+affected (330 questions, all multiple choice).
 
 ### 9.5 Diplomas
 

@@ -465,10 +465,26 @@ serveur.
   - **Challenges à retravailler** : marqués quand moins de la moitié des
     élèves qui les ont tentés dans la séance les ont résolus ; tri du plus
     raté au plus réussi.
+  - **Débrief : à reprendre en priorité** : jusqu'à trois questions de quiz
+    sous 50 % de bonnes réponses (taux le plus bas d'abord) avec la réponse
+    fausse la plus choisie, et le challenge au plus fort nombre moyen
+    d'indices par élève.
+  - **Quiz : réponses par question** : pour chaque challenge et Q1-Q3, taux
+    de bonnes réponses, répartition des choix A-D (options 1-4 du pack) et
+    « autre » (sans réponse ou valeur invalide), erreur la plus fréquente.
+    Seule la première soumission de chaque élève compte : le quiz affiche
+    juste/faux après envoi. Le texte des options reste dans les packs privés,
+    que le dashboard ne lit pas. Calcul : `dashboard/item_analysis.py`.
   - Bouton **Imprimer** (mise en page adaptée, navigation masquée).
 
 Limites : les heures du récit viennent du poste de l'élève ; une séance
 interrompue par une pause plus longue que l'horizon compte pour deux.
+Sur un petit effectif, les taux du quiz sont une indication pour le débrief,
+pas une mesure de difficulté des questions ni d'apprentissage.
+Depuis le 2026-12-16, Q1, Q2 et Q3 sont envoyées telles quelles : index
+d'option pour un choix multiple, texte pour une question ouverte (comptée
+« autre » dans ce tableau). Avant, Q2 était forcée en nombre et une Q2 ouverte
+aurait été notée 0 ; aucun pack n'était concerné (330 questions à choix multiple).
 
 ### 9.5 Diplômes
 

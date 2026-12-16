@@ -94,6 +94,12 @@ fournit les attendus, le crédit partiel et un protocole de comparaison. La gril
 manuelle sur huit points reste distincte du score automatique ; elle ne modifie
 pas rétroactivement les notes ou événements existants.
 
+Pour le débrief de fin de séance, le rapport de séance du dashboard indique par
+question de quiz le taux de bonnes réponses à la première soumission et l'erreur
+la plus choisie, puis les trois questions à reprendre en priorité
+([guide dashboard §9.4](TEACHER-DASHBOARD-FR.md)). C'est une aide à la remédiation
+sur la séance, pas une mesure de l'effet du parcours.
+
 L’effet des cinq niveaux, la durée de résolution et le gain d’apprentissage
 restent à mesurer. Les anciennes affirmations de deux promotions, environ
 soixante étudiants et distribution de Poisson ne sont pas étayées par un jeu de

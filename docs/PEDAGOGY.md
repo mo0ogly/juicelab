@@ -91,6 +91,11 @@ without paid services or new exploitation. The [teacher guide](TEACHER-GUIDE.md)
 provides answers, partial credit and a comparison protocol. Its manual eight-point
 rubric is separate from automatic scoring and does not alter historical marks.
 
+For the end-of-session debrief, the dashboard session report shows, per quiz
+question, the first-submission right-answer rate and the most chosen error, then
+the three questions to go over first ([dashboard guide §9.4](TEACHER-DASHBOARD-EN.md)).
+It supports remediation within the session; it does not measure the course effect.
+
 Hint-level effects, completion time and learning gains remain to be measured.
 Earlier claims about two cohorts, approximately sixty students and a Poisson
 distribution have not been reconciled with a measurement dataset; they are not
