@@ -47,10 +47,11 @@ ne protege pas la liste elle-meme.
 
 ## Validation automatique
 
-Juice Shop intercepte les requetes vers `/ftp/*.md` et marque
-`directoryListingChallenge` solved des qu'un fichier .md est
-effectivement servi (le serveur log la requete et la route de validation
-passe a true).
+La route qui sert les fichiers de `/ftp` (routes/fileServer.ts:29,
+Juice Shop 20.4.0) marque `directoryListingChallenge` solved uniquement
+quand le fichier servi est `acquisitions.md`. Ouvrir `legal.md` ou un
+autre fichier .md ne valide pas le defi (verifie sur conteneur jetable
+le 2026-12-16).
 
 ## Concept enseigne
 
