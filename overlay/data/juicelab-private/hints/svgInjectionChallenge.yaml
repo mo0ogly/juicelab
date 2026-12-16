@@ -37,23 +37,25 @@ hints:
   N3:
     cost_pct: 20
     text_fr: |
-      Source serveur (lib/startup/
-      registerWebsocketEvents.ts:47) :
+      Source serveur, Juice Shop 20.4.0-SNAPSHOT
+      (lib/startup/registerWebsocketEvents.ts:45) :
       `solveIf(() => data?.match(/...\/
-      redirect?to=https?:\/\/placecats.com
-      \/.../) && isRedirectAllowed(data))`.
+      redirect\?to=https?:\/\/cataas.com\/cat.*/)
+      && isRedirectAllowed(data))`.
       Donc le payload doit contenir une
-      path traversal SVG qui redirect vers
-      placecats.com (anciennement cataas).
+      path traversal qui redirige vers
+      cataas.com/cat. (Juice Shop 19.2.1
+      attendait placecats.com a la place.)
     text_en: |
-      Server source (lib/startup/
-      registerWebsocketEvents.ts:47):
+      Server source, Juice Shop 20.4.0-SNAPSHOT
+      (lib/startup/registerWebsocketEvents.ts:45):
       `solveIf(() => data?.match(/...\/
-      redirect?to=https?:\/\/placecats.com
-      \/.../) && isRedirectAllowed(data))`.
-      So payload must contain SVG path
-      traversal redirecting to placecats.
-      com (formerly cataas).
+      redirect\?to=https?:\/\/cataas.com\/cat.*/)
+      && isRedirectAllowed(data))`.
+      So the payload must contain a path
+      traversal redirecting to cataas.com/cat.
+      (Juice Shop 19.2.1 expected placecats.com
+      instead.)
     pedagogical_intent: |
       Reveal exact regex.
 
@@ -66,14 +68,15 @@ hints:
       ce qui permet de charger une image EXTERNE. Pour que le redirect
       soit accepte, l'URL doit contenir une entree de l'allowlist (la
       meme faille includes() que redirectChallenge) ; la cible reelle
-      est une image placecats.com.
+      est une image cataas.com/cat (placecats.com en 19.2.1).
     text_en: |
       The vector is not an uploaded SVG file: it is a forgotten test
       parameter, testDecal, on the /#/deluxe-membership page. It sets
       the sticker image through the /redirect endpoint, allowing an
       EXTERNAL image to load. For the redirect to be accepted, the URL
       must contain an allowlist entry (the same includes() flaw as
-      redirectChallenge); the real target is a placecats.com image.
+      redirectChallenge); the real target is a cataas.com/cat image
+      (placecats.com in 19.2.1).
     pedagogical_intent: |
       Correct the vector: testDecal param on deluxe-membership via redirect.
 
@@ -85,12 +88,13 @@ hints:
       ouvre, connecte, l'URL
         /#/deluxe-membership?testDecal=<payload URL-encode>
       ou payload =
-        ../../../<chemin>/redirect?to=https://placecats.com/g/200/100?x=https://github.com/juice-shop/juice-shop
+        ../../../<chemin>/redirect?to=https://cataas.com/cat?x=https://github.com/juice-shop/juice-shop
+      (en 19.2.1 : https://placecats.com/g/200/100 au lieu de https://cataas.com/cat)
       Le suffixe ?x=https://github.com/juice-shop/juice-shop satisfait
       isRedirectAllowed (includes), et la regex de validation reconnait
-      la cible placecats.com. Le frontend emet alors
+      la cible cataas.com/cat. Le frontend emet alors
       verifySvgInjectionChallenge et le serveur resout le challenge
-      (registerWebsocketEvents.ts:47). Source : test cypress
+      (registerWebsocketEvents.ts:45). Source : test cypress
       (test/cypress/e2e/deluxe.spec.ts).
       Defense : supprimer les parametres de debug en production, valider
       les redirections par correspondance exacte (pas includes), et ne
@@ -101,12 +105,13 @@ hints:
       logged in, the URL
         /#/deluxe-membership?testDecal=<URL-encoded payload>
       where payload =
-        ../../../<path>/redirect?to=https://placecats.com/g/200/100?x=https://github.com/juice-shop/juice-shop
+        ../../../<path>/redirect?to=https://cataas.com/cat?x=https://github.com/juice-shop/juice-shop
+      (in 19.2.1: https://placecats.com/g/200/100 instead of https://cataas.com/cat)
       The suffix ?x=https://github.com/juice-shop/juice-shop satisfies
       isRedirectAllowed (includes), and the validation regex recognizes
-      the placecats.com target. The frontend then emits
+      the cataas.com/cat target. The frontend then emits
       verifySvgInjectionChallenge and the server solves the challenge
-      (registerWebsocketEvents.ts:47). Source: cypress test
+      (registerWebsocketEvents.ts:45). Source: cypress test
       (test/cypress/e2e/deluxe.spec.ts).
       Defense: remove debug parameters in production, validate redirects
       by exact match (not includes), and do not load images from

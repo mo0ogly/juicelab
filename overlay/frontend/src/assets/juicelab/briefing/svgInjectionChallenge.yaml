@@ -14,14 +14,17 @@ mission_fr: |
   kittens". [KILL_CHAIN_DOCUMENTED]
 
   Methode : Solve dans lib/startup/
-  registerWebsocketEvents.ts:47. Code :
+  registerWebsocketEvents.ts:45 (Juice Shop
+  20.4.0-SNAPSHOT). Code :
   `solveIf(() => data?.match(/.*\.\.\/\.\.\/
   \.\.[\w/-]*?\/redirect\?to=https?:\/\/
-  placecats.com\/(g\/)?[\d]+\/[\d]+.*/) &&
+  cataas.com\/cat.*/) &&
   security.isRedirectAllowed(data))`. Le
-  payload exact : SVG avec image src qui
-  remonte path traversal vers /redirect?to=
-  cataas.com URL. Hint #4 : "another vuln
+  vecteur est le parametre testDecal de
+  /#/deluxe-membership : path traversal vers
+  /redirect?to=https://cataas.com/cat (test
+  natif deluxe.spec.ts). En 19.2.1 la cible
+  attendue etait placecats.com. Hint #4 : "another vuln
   in its category" = redirectChallenge ou
   redirectCryptoCurrencyChallenge (Lot 10).
   Le challenge requires composition.
@@ -40,14 +43,17 @@ mission_en: |
   [KILL_CHAIN_DOCUMENTED]
 
   Method: Solve in lib/startup/
-  registerWebsocketEvents.ts:47. Code:
+  registerWebsocketEvents.ts:45 (Juice Shop
+  20.4.0-SNAPSHOT). Code:
   `solveIf(() => data?.match(/.*\.\.\/\.\.
   \/\.\.[\w/-]*?\/redirect\?to=https?:\/\/
-  placecats.com\/(g\/)?[\d]+\/[\d]+.*/) &&
+  cataas.com\/cat.*/) &&
   security.isRedirectAllowed(data))`.
-  Exact payload: SVG with image src path-
-  traversing to /redirect?to=cataas.com
-  URL. Hint #4: "another vuln in its
+  The vector is the testDecal parameter of
+  /#/deluxe-membership: path traversal to
+  /redirect?to=https://cataas.com/cat (native
+  test deluxe.spec.ts). In 19.2.1 the
+  expected target was placecats.com. Hint #4: "another vuln in its
   category" = redirectChallenge or
   redirectCryptoCurrencyChallenge (Lot 10).
   Challenge requires composition.

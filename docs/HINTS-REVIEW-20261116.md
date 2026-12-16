@@ -42,9 +42,33 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
 
 - **Attention version (2026-11-16)** : les eleves executent 20.4.0-SNAPSHOT (image Docker), pas 19.2.1. Les references fichier:ligne verifiees sur 19.2.1 peuvent etre decalees (constate sur scoreBoard, privacyPolicy, adminSection) ; server.ts servi est decale de +1 par l'import du patch JuiceLab. Recaler sur le code servi (docker exec juicelab-demo) avant de citer une ligne.
 - **Version** : les packs sont vérifiés contre Juice Shop 19.2.1 (code du
-  dépôt). Le lab TD 20.4.0-SNAPSHOT diffère sur `routes/showProductReviews.ts`,
-  `models/feedback.ts`, `routes/verify.ts`, `server.ts` : validité des hints
-  sur 20.4.0 non établie.
+  dépôt). La liste initiale de quatre fichiers divergents était incomplète.
+  Balayage du 2026-12-16 : lignes `challenges.<key>` de `routes/`, `lib/`,
+  `models/`, `server.ts` comparées entre le dépôt (19.2.1) et
+  `.swarm-fixtures/juice-recette-20261114/v20/shop` (20.4.0-SNAPSHOT), après
+  neutralisation des refactorisations (`utils.contains/endsWith` vers les
+  méthodes natives, `asyncHandler`, drapeau anti-triche `uiBypassed`).
+  Script et résultat : `.swarm-fixtures/item-analysis-20261216/sweep.py`,
+  `sweep.txt`. Constat, au niveau source uniquement (aucun rejeu sur 20.4.0) :
+  - Treize défis du parcours : conditions de résolution équivalentes.
+    `uiBypassed` (scoreBoard, adminSection, privacyPolicy) n'alimente que le
+    score anti-triche du webhook ; la résolution reste acquise.
+  - `svgInjectionChallenge` : la 20.4.0 attend `cataas.com/cat` (19.2.1 :
+    `placecats.com/g/...`). N3-N5 et briefing corrigés le 2026-12-16 sur la
+    regex de `registerWebsocketEvents.ts:45` et le payload natif
+    `test/cypress/e2e/deluxe.spec.ts` ; mention 19.2.1 conservée.
+  - `killChatbotChallenge`, `bullyChatbotChallenge` : absents du catalogue et
+    du code 20.4.0 (chatbot remplacé). Packs valables pour 19.2.1 seulement ;
+    retrait ou conservation à décider avec la version cible upstream.
+  - `lfrChallenge` : la 20.4.0 ajoute `isChallengeEnabled` ; désactivé sous
+    Docker en `safetyMode: auto`, actif avec `config/juicelab.yml`
+    (`safetyMode: disabled`).
+  - Neuf défis 20.4.0 sans pack : aiDebugging, chatbotGreedyInjection,
+    chatbotPromptInjection, iacLeakedKey, overwriteUrlForCsrf,
+    passkeyCredentialOverwrite, passkeySignature, systemPromptExtraction,
+    vulnerableDockerImage.
+  Les autres différences relevées sont des refactorisations sans effet sur
+  la condition de résolution. Le frontend n'est pas couvert par ce balayage.
 - **Navigateur** : Chrome 130 plante au démarrage (code 133, SIGTRAP) dans la
   session du 2026-11-16, avec ou sans bac à sable ; cause non établie. Les
   voies purement UI ne sont pas rejouées tant que ce point reste ouvert.
@@ -211,7 +235,7 @@ gitignoré et le tracker comme `lint_juicelab_pedagogy.py` étaient absents le
 | resetPasswordMortyChallenge | Broken Anti Automation | 5 | DONE (lot 6) | N1-N5 : scripts bash bruteforce retires, faille rate-limit X-Forwarded-For exacte (server.ts:344-347 max 100/5min), reponse 5N0wb41L (resetPassword.ts:61) ; question verifiee live |
 | retrieveBlueprintChallenge | Sensitive Data Exposure | 5 | DONE (lot 3) | N3-N5 : indice EXIF corrige (Make=OpenSCAD, pas Comment/Description ; chemin non dans EXIF), fichier JuiceShop.stl sous /assets/public/images/products/ (verify.ts:69) ; servi teste |
 | supplyChainAttackChallenge | Vulnerable Components | 5 | DONE (lot 17) | correct (non modifie) ; eslint-scope/issues/39 via complaint verifie live (verify.ts:291) |
-| svgInjectionChallenge | Security Misconfiguration | 5 | DONE (lot 20) | N4-N5 : vecteur FAUX (fichier SVG -> param testDecal sur /#/deluxe-membership via /redirect), payload test cypress avec suffixe github pour isRedirectAllowed ; code-confirme |
+| svgInjectionChallenge | Security Misconfiguration | 5 | DONE (lot 20) | N4-N5 : vecteur FAUX (fichier SVG -> param testDecal sur /#/deluxe-membership via /redirect), payload test cypress avec suffixe github pour isRedirectAllowed ; code-confirme. 2026-12-16 : cible alignée sur 20.4.0 (cataas.com/cat), voir Points ouverts |
 | tokenSaleChallenge | Security through Obscurity | 5 | DONE (lot 21) | correct (non modifie) ; /#/tokensale -> pixel 56px.png (verify.ts:66) ; verifie live |
 | twoFactorAuthUnsafeSecretStorageChallenge | Broken Authentication | 5 | DONE (lot 13) | N4-N5 : hashcat sur mdp fort retire -> vrai defaut = totpSecret en clair (users.yml), exfil SQLi + TOTP + /rest/2fa/verify verifie live (2fa.ts:44) |
 | typosquattingAngularChallenge | Vulnerable Components | 5 | DONE (lot 11) | correct (non modifie) ; ngy-cookie via complaint verifie live |

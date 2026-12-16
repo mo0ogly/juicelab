@@ -122,8 +122,10 @@ Nettoyages transverses : retrait des **198 etiquettes internes**
 ## Points ouverts (repris du tracker)
 
 - Les packs sont verifies contre **Juice Shop 19.2.1**. Le lab TD tourne
-  en **20.4.0-SNAPSHOT** (4 fichiers divergents) : validite non
-  re-etablie sur cette version.
+  en **20.4.0-SNAPSHOT**. Balayage source du 2026-12-16 (voir
+  HINTS-REVIEW-20261116.md, Points ouverts) : treize defis du parcours
+  equivalents ; svgInjection corrige (cataas.com/cat) ; killChatbot et
+  bullyChatbot absents de la 20.4.0 ; aucun rejeu sur 20.4.0.
 - `usernameXss` et `reflectedXss` sont **desactives en Docker**
   (safetyMode) ; `jwtForged` est desactive sous Windows.
 - Les defis non rejoues (reset de mot de passe, web3 testnet, videoXss)
